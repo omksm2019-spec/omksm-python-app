@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM KSM - Fresh Fruits & Vegetables Online | Jaipur</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google Analytics 4 (Replace G-XXXXXXXXXX with your actual ID) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SheetJS for Excel (.xlsx) Export & Import -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        greenbrand: {
+                            50: '#f4fbea',
+                            100: '#e6f5cf',
+                            500: '#84c225',
+                            600: '#689f38',
+                            700: '#4d7c0f',
+                            dark: '#0d5c36'
+                        },
+                        orangebrand: {
+                            500: '#f39c12',
+                            600: '#e67e22'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .product-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(13, 92, 54, 0.12), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
+            border-color: #d1fae5;
+        }
+        @keyframes toastSlideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: toastSlideUp 0.25s ease-out forwards;
+        }
+
+        /* 3D Category Cards & Perspective */
+        .cat-3d-wrap {
+            perspective: 900px;
+        }
+        .cat-3d-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+            box-shadow:
+                0 6px 0 -1px rgba(13, 92, 54, 0.14),
+                0 12px 20px -8px rgba(13, 92, 54, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            position: relative;
+        }
+        .cat-3d-card:hover {
+            transform: translateY(-4px) rotateX(6deg) rotateY(-4deg);
+            box-shadow:
+                0 10px 0 -1px rgba(13, 92, 54, 0.18),
+                0 20px 28px -10px rgba(13, 92, 54, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+        .cat-3d-card:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow:
+                0 2px 0 -1px rgba(13, 92, 54, 0.2),
+                0 6px 12px -4px rgba(13, 92, 54, 0.2);
+        }
+        .cat-3d-card.active-cat {
+            background: linear-gradient(145deg, #0f6b3f 0%, #0d5c36 60%, #094327 100%);
+            color: #ffffff !important;
+            border-color: #84c225 !important;
+            box-shadow:
+                0 6px 0 -1px #06301b,
+                0 14px 24px -6px rgba(13, 92, 54, 0.42),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+        .cat-3d-card.active-cat .cat-sub {
+            color: #d9f99d !important;
+        }
+        .cat-3d-card.active-cat .cat-badge {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+        }
+        .cat-3d-icon {
+            transform: translateZ(20px);
+            box-shadow:
+                0 4px 8px -2px rgba(0, 0, 0, 0.18),
+                inset 0 2px 2px rgba(255, 255, 255, 0.85);
+            transition: transform 0.25s ease;
+        }
+        .cat-3d-card:hover .cat-3d-icon {
+            transform: translateZ(28px) scale(1.08) rotate(-4deg);
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] font-sans text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#0d5c36] text-white text-[11px] sm:text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+            <div class="flex items-center space-x-2 truncate">
+                <span class="inline-flex items-center bg-[#84c225] text-[#0d5c36] font-extrabold px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wide shrink-0">
+                    Fast Delivery
+                </span>
+                <span class="truncate text-green-50 font-medium">
+                    <i class="fa-solid fa-truck-fast mr-1"></i> Fresh farm produce across Jaipur · Cash on Delivery Available
+                </span>
+            </div>
+            <button onclick="promptAdminPassword()" id="viewToggleBtn" class="bg-white/10 hover:bg-white text-white hover:text-[#0d5c36] border border-white/25 px-3 py-1 rounded-full font-semibold text-[11px] transition shrink-0 flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-halved text-[10px]"></i>
+                <span>Admin Panel</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header (Sticky Glass Navbar) -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3 sm:space-x-5">
+                <a href="#" class="flex items-center group">
+                    <svg viewBox="0 0 120 120" class="h-14 w-14 sm:h-16 sm:w-16 shrink-0 transition-transform group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" aria-label="OM KSM Fruits & Vegetables">
+                        <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+                        <circle cx="60" cy="10" r="6" fill="#f39c12"/>
+                        <circle cx="76" cy="13" r="5.5" fill="#84c225"/>
+                        <circle cx="91" cy="21" r="6" fill="#e74c3c"/>
+                        <circle cx="102" cy="34" r="5.5" fill="#f1c40f"/>
+                        <circle cx="109" cy="49" r="6" fill="#689f38"/>
+                        <circle cx="110" cy="65" r="5.5" fill="#e67e22"/>
+                        <circle cx="104" cy="81" r="6" fill="#27ae60"/>
+                        <circle cx="93" cy="94" r="5.5" fill="#c0392b"/>
+                        <circle cx="78" cy="104" r="6" fill="#f39c12"/>
+                        <circle cx="60" cy="109" r="6.5" fill="#84c225"/>
+                        <circle cx="42" cy="104" r="6" fill="#e74c3c"/>
+                        <circle cx="27" cy="94" r="5.5" fill="#8e44ad"/>
+                        <circle cx="16" cy="81" r="6" fill="#2ecc71"/>
+                        <circle cx="10" cy="65" r="5.5" fill="#f1c40f"/>
+                        <circle cx="11" cy="49" r="6" fill="#e67e22"/>
+                        <circle cx="18" cy="34" r="5.5" fill="#c0392b"/>
+                        <circle cx="29" cy="21" r="6" fill="#689f38"/>
+                        <circle cx="44" cy="13" r="5.5" fill="#f39c12"/>
+                        <circle cx="68" cy="10" r="2.5" fill="#0d5c36"/>
+                        <circle cx="84" cy="16" r="2.5" fill="#0d5c36"/>
+                        <circle cx="98" cy="27" r="2.5" fill="#0d5c36"/>
+                        <circle cx="107" cy="42" r="2.5" fill="#0d5c36"/>
+                        <circle cx="107" cy="73" r="2.5" fill="#0d5c36"/>
+                        <circle cx="86" cy="100" r="2.5" fill="#0d5c36"/>
+                        <circle cx="34" cy="100" r="2.5" fill="#0d5c36"/>
+                        <circle cx="13" cy="73" r="2.5" fill="#0d5c36"/>
+                        <circle cx="13" cy="42" r="2.5" fill="#0d5c36"/>
+                        <circle cx="36" cy="16" r="2.5" fill="#0d5c36"/>
+                        <text x="60" y="47" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#b91c1c">OM KSM</text>
+                        <text x="60" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#e67e22">FRUITS &</text>
+                        <text x="60" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#4d7c0f">VEGETABLES</text>
+                    </svg>
+                    <div class="hidden sm:block ml-2.5 leading-tight">
+                        <span class="block text-sm font-extrabold text-[#0d5c36] tracking-tight">OM KSM</span>
+                        <span class="block text-[11px] font-medium text-gray-500">Fresh Farm Produce</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl px-3 py-1.5 transition cursor-default">
+                    <div class="w-7 h-7 rounded-lg bg-green-100 text-[#0d5c36] flex items-center justify-center mr-2.5">
+                        <i class="fa-solid fa-location-dot text-xs"></i>
+                    </div>
+                    <div class="text-[11px] leading-tight">
+                        <span class="text-gray-400 font-medium block">Delivery to</span>
+                        <p class="font-bold text-gray-800">302026, Jaipur</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div id="searchContainer" class="order-3 md:order-2 w-full md:flex-1 md:max-w-xl md:mx-4">
+                <div class="relative">
+                    <input type="text" id="searchInput" placeholder="Search tomatoes, apples, spinach, mango..." oninput="handleSearch(event)"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-20 py-2.5 text-xs sm:text-sm font-medium placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#84c225]/50 focus:border-[#84c225] transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-xs sm:text-sm"></i>
+                    <button type="button" onclick="handleSearch({target: document.getElementById('searchInput')})" class="absolute right-1.5 top-1.5 bottom-1.5 bg-[#0d5c36] hover:bg-[#094327] text-white px-3.5 rounded-lg text-xs font-bold transition">
+                        Search
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cart Button -->
+            <button id="cartBtn" onclick="toggleCart()" class="order-2 md:order-3 bg-[#0d5c36] hover:bg-[#094327] text-white px-3.5 sm:px-4 py-2 rounded-xl flex items-center space-x-2.5 shadow-sm transition active:scale-95">
+                <div class="relative">
+                    <i class="fa-solid fa-basket-shopping text-base sm:text-lg"></i>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-[#f39c12] text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow">0</span>
+                </div>
+                <div class="text-left leading-tight hidden sm:block">
+                    <span class="block text-[10px] text-green-200 font-medium">My Basket</span>
+                    <span class="block text-xs font-extrabold">₹<span id="headerCartTotal">0</span></span>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-5 py-6 flex-1 w-full">
+
+        <!-- STORE VIEW -->
+        <div id="storeView" class="space-y-6">
+
+            <!-- Hero Banner -->
+            <section class="relative rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 bg-[#0d5c36]">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80"
+                     alt="Fresh vegetables and fruits market"
+                     class="w-full h-44 sm:h-56 md:h-64 object-cover opacity-35">
+                <div class="absolute inset-0 bg-gradient-to-r from-[#0d5c36] via-[#0d5c36]/85 to-transparent flex items-center p-5 sm:p-8 md:p-10">
+                    <div class="max-w-lg text-white space-y-2.5 sm:space-y-3">
+                        <span class="inline-flex items-center gap-1.5 bg-[#f39c12] text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                            <i class="fa-solid fa-leaf"></i> Chemical-Free Farm Stock
+                        </span>
+                        <h1 class="text-xl sm:text-3xl md:text-4xl font-extrabold leading-tight tracking-tight">
+                            Fresh Fruits & Vegetables Delivered to Your Doorstep
+                        </h1>
+                        <p class="text-xs sm:text-sm text-green-100 leading-relaxed">
+                            Order daily essentials at fair mandi prices in Jaipur. Hand-picked every morning with fast delivery.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-white/95">
+                            <span class="bg-white/15 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20"><i class="fa-solid fa-circle-check text-[#84c225] mr-1"></i>Morning 10 AM Delivery</span>
+                            <span class="bg-white/15 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20"><i class="fa-solid fa-wallet text-[#f39c12] mr-1"></i>Cash on Delivery</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Store Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Sidebar with 3D Categories -->
+                <aside class="space-y-4">
+                    <div class="bg-white/90 p-4 rounded-2xl shadow-sm border border-gray-200/80">
+                        <h3 class="font-extrabold text-sm mb-3.5 pb-2 border-b border-gray-100 flex items-center justify-between text-gray-900">
+                            <span class="flex items-center gap-2">
+                                <i class="fa-solid fa-cubes text-[#689f38]"></i>
+                                <span>Categories</span>
+                            </span>
+                            <span class="text-[10px] font-bold text-[#0d5c36] bg-green-50 px-2 py-0.5 rounded-full">3D</span>
+                        </h3>
+                        <div class="cat-3d-wrap grid grid-cols-3 lg:grid-cols-1 gap-2.5 lg:gap-3">
+                            <!-- All Items 3D Card -->
+                            <button type="button" id="catCard-All" onclick="selectCategory3D('All')"
+                                class="cat-3d-card active-cat w-full text-left p-2.5 lg:p-3 rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 flex flex-col lg:flex-row items-center justify-between gap-2">
+                                <div class="flex flex-col lg:flex-row items-center gap-2 lg:gap-3 min-w-0">
+                                    <div class="cat-3d-icon w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-100 to-green-200 flex items-center justify-center text-xl shrink-0 border border-white">
+                                        🧺
+                                    </div>
+                                    <div class="text-center lg:text-left min-w-0">
+                                        <p class="font-extrabold text-[11px] lg:text-xs leading-tight truncate">All Items</p>
+                                        <p class="cat-sub text-[10px] text-gray-500 hidden lg:block">Full fresh store</p>
+                                    </div>
+                                </div>
+                                <span class="cat-badge text-[10px] font-black bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full shrink-0" id="catCountAll">0</span>
+                            </button>
+
+                            <!-- Fresh Vegetables 3D Card -->
+                            <button type="button" id="catCard-Fresh Vegetables" onclick="selectCategory3D('Fresh Vegetables')"
+                                class="cat-3d-card w-full text-left p-2.5 lg:p-3 rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-green-50/60 flex flex-col lg:flex-row items-center justify-between gap-2">
+                                <div class="flex flex-col lg:flex-row items-center gap-2 lg:gap-3 min-w-0">
+                                    <div class="cat-3d-icon w-11 h-11 rounded-xl bg-gradient-to-br from-lime-100 to-emerald-200 flex items-center justify-center text-xl shrink-0 border border-white">
+                                        🥦
+                                    </div>
+                                    <div class="text-center lg:text-left min-w-0">
+                                        <p class="font-extrabold text-[11px] lg:text-xs leading-tight truncate">Vegetables</p>
+                                        <p class="cat-sub text-[10px] text-gray-500 hidden lg:block">Farm-fresh sabji</p>
+                                    </div>
+                                </div>
+                                <span class="cat-badge text-[10px] font-black bg-green-100 text-[#0d5c36] px-2 py-0.5 rounded-full shrink-0" id="catCountVeg">0</span>
+                            </button>
+
+                            <!-- Fresh Fruits 3D Card -->
+                            <button type="button" id="catCard-Fresh Fruits" onclick="selectCategory3D('Fresh Fruits')"
+                                class="cat-3d-card w-full text-left p-2.5 lg:p-3 rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-orange-50/70 flex flex-col lg:flex-row items-center justify-between gap-2">
+                                <div class="flex flex-col lg:flex-row items-center gap-2 lg:gap-3 min-w-0">
+                                    <div class="cat-3d-icon w-11 h-11 rounded-xl bg-gradient-to-br from-amber-100 to-orange-200 flex items-center justify-center text-xl shrink-0 border border-white">
+                                        🍎
+                                    </div>
+                                    <div class="text-center lg:text-left min-w-0">
+                                        <p class="font-extrabold text-[11px] lg:text-xs leading-tight truncate">Fresh Fruits</p>
+                                        <p class="cat-sub text-[10px] text-gray-500 hidden lg:block">Sweet & seasonal</p>
+                                    </div>
+                                </div>
+                                <span class="cat-badge text-[10px] font-black bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full shrink-0" id="catCountFruit">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hidden lg:block bg-white p-2 rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80"
+                             alt="Fresh Fruits & Vegetables Basket"
+                             class="w-full h-44 object-cover rounded-xl">
+                    </div>
+
+                    <div class="hidden lg:block relative rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 group">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80"
+                             alt="Fresh Vegetables"
+                             class="w-full h-56 object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0d5c36]/95 via-[#0d5c36]/40 to-transparent flex flex-col justify-end p-4 text-white">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#f39c12] px-2 py-0.5 rounded-full w-fit mb-1.5">
+                                Daily Fresh
+                            </span>
+                            <h4 class="font-extrabold text-base leading-tight">Fresh Sabji Everyday</h4>
+                            <p class="text-xs text-green-100 mt-1">Order today on omksm.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="hidden lg:block bg-white p-4 rounded-2xl shadow-sm border border-gray-200/80 space-y-3 text-xs">
+                        <div class="flex items-start space-x-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-green-50 text-[#0d5c36] flex items-center justify-center shrink-0"><i class="fa-solid fa-seedling"></i></div>
+                            <div>
+                                <p class="font-bold text-gray-800">Farm-to-Home Quality</p>
+                                <p class="text-gray-500 text-[11px]">Sorted & cleaned before packing</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div>
+                                <p class="font-bold text-gray-800">WhatsApp PDF Billing</p>
+                                <p class="text-gray-500 text-[11px]">Digital invoice sent after order</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="lg:col-span-3 space-y-4">
+                    <div class="bg-white px-4 py-3 rounded-2xl shadow-sm border border-gray-200/80 flex flex-wrap justify-between items-center gap-3">
+                        <div>
+                            <h2 class="font-extrabold text-base sm:text-lg text-gray-900">Fruits & Vegetables</h2>
+                            <span class="text-xs text-gray-500 font-medium" id="itemCountLabel">Showing items</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <label for="sortSelect" class="text-xs text-gray-500 font-medium hidden sm:inline">Sort:</label>
+                            <select id="sortSelect" onchange="handleSort(event)" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#84c225]">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="discount">Highest Discount</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+                        <!-- Products injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL VIEW -->
+        <div id="adminView" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-black text-gray-900"><i class="fa-solid fa-lock text-[#0d5c36] mr-2"></i> Omksm Admin Panel</h1>
+                    <p class="text-xs text-gray-500 mt-1">Dashboard, Visitor Info, Order Details, Location Tracking & Auto WhatsApp PDF Billing. Email: omksm2019@gmail.com</p>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
+                    <button onclick="downloadExcelReport()" class="bg-[#0d5c36] hover:bg-[#094327] text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span>Download Excel (.xlsx)</span>
+                    </button>
+                    <button onclick="toggleView()" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold px-4 py-2 rounded-xl text-xs transition">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Back to Store
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Stat Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-gray-500 uppercase">Total Visiting Users</p>
+                        <p id="dashTotalVisits" class="text-3xl font-black text-[#0d5c36] mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-green-100 text-[#0d5c36] flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-gray-500 uppercase">Total Orders</p>
+                        <p id="dashTotalOrders" class="text-3xl font-black text-orange-600 mt-1">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-gray-500 uppercase">Total Order Value</p>
+                        <p class="text-3xl font-black text-blue-700 mt-1">₹<span id="dashTotalRevenue">0</span></p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Details Table -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                <div class="flex flex-wrap justify-between items-center mb-4 pb-2 border-b gap-2">
+                    <h3 class="font-bold text-base text-gray-900">
+                        <i class="fa-solid fa-receipt text-orange-500 mr-2"></i> Order Details & Location Tracking
+                    </h3>
+                </div>
+                <div class="overflow-x-auto max-h-[360px]">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-gray-50 text-gray-600 uppercase font-bold sticky top-0">
+                            <tr>
+                                <th class="p-3">Time</th>
+                                <th class="p-3">Customer Name</th>
+                                <th class="p-3">Mobile</th>
+                                <th class="p-3">Address</th>
+                                <th class="p-3">Items (with kg/g/pc)</th>
+                                <th class="p-3">Total (COD)</th>
+                                <th class="p-3">Tracking Link</th>
+                                <th class="p-3">Payment / Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersTable" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Visitor Information Table -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                <div class="flex flex-wrap justify-between items-center mb-4 pb-2 border-b gap-2">
+                    <h3 class="font-bold text-base text-gray-900">
+                        <i class="fa-solid fa-user-clock text-[#0d5c36] mr-2"></i> Visitor Information
+                    </h3>
+                </div>
+                <div class="overflow-x-auto max-h-[320px]">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-gray-50 text-gray-600 uppercase font-bold sticky top-0">
+                            <tr>
+                                <th class="p-3">#</th>
+                                <th class="p-3">Visit Time</th>
+                                <th class="p-3">Visitor Name / Status</th>
+                                <th class="p-3">Location</th>
+                                <th class="p-3">IP Address</th>
+                                <th class="p-3">Device / Browser</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminVisitorsTable" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add/Edit & Inventory Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h3 id="formTitle" class="font-bold text-base text-gray-900 mb-4 pb-2 border-b"><i class="fa-solid fa-plus-circle text-[#84c225] mr-2"></i> Add New Product</h3>
+                    <form onsubmit="handleSaveProduct(event)" class="space-y-4 text-sm">
+                        <input type="hidden" id="editProductId">
+                        <input type="hidden" id="existingImage">
+                        <div>
+                            <label class="block font-semibold text-gray-700 mb-1">Product Name</label>
+                            <input type="text" id="newProdName" required placeholder="e.g. Mango - Alphonso" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#84c225] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-gray-700 mb-1">Category</label>
+                            <select id="newProdCat" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#84c225] focus:outline-none">
+                                <option value="Fresh Vegetables">Fresh Vegetables</option>
+                                <option value="Fresh Fruits">Fresh Fruits</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Price / Rate (₹)</label>
+                                <input type="number" id="newProdPrice" required placeholder="45" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#84c225] focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">MRP (₹)</label>
+                                <input type="number" id="newProdMrp" required placeholder="60" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#84c225] focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-gray-700 mb-1">Size / Weight</label>
+                            <input type="text" id="newProdSize" required placeholder="1 kg" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-[#84c225] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-gray-700 mb-1">Upload Image from Computer</label>
+                            <input type="file" id="newProdImageFile" accept="image/*" class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#84c225] file:text-white hover:file:bg-[#689f38] cursor-pointer">
+                            <p class="text-[10px] text-gray-400 mt-1">Select an image from your device.</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button type="submit" id="saveBtn" class="flex-1 bg-[#84c225] hover:bg-[#689f38] text-white font-bold py-3 rounded-xl shadow transition">
+                                Add Product
+                            </button>
+                            <button type="button" id="cancelEditBtn" onclick="resetForm()" class="hidden bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold px-4 py-3 rounded-xl transition">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h3 class="font-bold text-base text-gray-900 mb-4 pb-2 border-b flex flex-wrap justify-between items-center gap-2">
+                        <span><i class="fa-solid fa-boxes-stacked text-[#0d5c36] mr-2"></i> Manage Store Inventory (Edit / Delete)</span>
+                        <div class="flex items-center space-x-2">
+                            <input type="file" id="importExcelInput" accept=".xlsx,.xls,.csv" onchange="importProductsFromExcel(event)" class="hidden">
+                            <button onclick="document.getElementById('importExcelInput').click()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition shadow flex items-center space-x-1">
+                                <i class="fa-solid fa-file-import"></i>
+                                <span>Import Excel</span>
+                            </button>
+                            <span class="text-xs text-gray-500 font-normal" id="adminTotalCount">0 items</span>
+                        </div>
+                    </h3>
+                    <div class="overflow-x-auto max-h-[480px]">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-50 text-gray-600 uppercase font-bold sticky top-0">
+                                <tr>
+                                    <th class="p-3">Product</th>
+                                    <th class="p-3">Category</th>
+                                    <th class="p-3">Rate</th>
+                                    <th class="p-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductTable" class="divide-y divide-gray-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0d5c36] text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <h4 class="font-extrabold text-base mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#84c225]"></span>
+                        OM KSM Fruits & Vegetables
+                    </h4>
+                    <p class="text-green-100/90 text-xs leading-relaxed">
+                        Fresh, chemical-free fruits and vegetables sourced directly from trusted farms and delivered across Jaipur.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-green-200 mb-2.5">Quick Links</h4>
+                    <ul class="space-y-1.5 text-green-50 text-xs">
+                        <li><button onclick="openInfoModal('about')" class="hover:text-[#84c225] transition text-left">About us</button></li>
+                        <li><button onclick="openInfoModal('refund')" class="hover:text-[#84c225] transition text-left">Return & refund policy</button></li>
+                        <li><button onclick="openInfoModal('terms')" class="hover:text-[#84c225] transition text-left">Terms & conditions</button></li>
+                        <li><button onclick="openInfoModal('privacy')" class="hover:text-[#84c225] transition text-left">Privacy policy</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-green-200 mb-2.5">Contact Us</h4>
+                    <ul class="space-y-2 text-green-50 text-xs">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-[#84c225]"></i>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=omksm2019@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:underline">omksm2019@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-[#84c225]"></i>
+                            <a href="tel:+919057555576" class="hover:underline">+91 90575 55576</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-[#84c225]"></i>
+                            <span>Jaipur, Rajasthan (302026)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/15 mt-8 pt-5 text-center text-xs text-green-100/80">
+                <p>Copyrights © 2026 OM KSM Fruits & Vegetables. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 z-[60] hidden">
+        <i class="fa-solid fa-circle-check text-[#84c225]"></i>
+        <span id="toastMessage">Added to basket</span>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-center border-b pb-3 shrink-0">
+                <h3 id="infoModalTitle" class="font-bold text-lg text-[#0d5c36] select-none"></h3>
+                <button onclick="closeInfoModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="infoModalBody" oncopy="return false;" oncut="return false;" ondragstart="return false;"
+                 class="text-xs sm:text-sm text-gray-700 space-y-3 leading-relaxed overflow-y-auto py-4 pr-1 select-none"></div>
+            <div class="pt-3 border-t shrink-0">
+                <button onclick="closeInfoModal()" class="w-full bg-[#0d5c36] hover:bg-[#094327] text-white font-bold py-2.5 rounded-xl text-xs transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-base text-gray-900"><i class="fa-solid fa-lock text-[#0d5c36] mr-2"></i> Admin Login</h3>
+                <button onclick="closePasswordModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-gray-500 mb-4">Please enter admin password to access the panel.</p>
+            <form onsubmit="verifyPassword(event)" class="space-y-4">
+                <input type="password" id="adminPasswordInput" autocomplete="current-password" required placeholder="Enter password" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#84c225] focus:outline-none">
+                <button type="submit" class="w-full bg-[#84c225] hover:bg-[#689f38] text-white font-bold py-2.5 rounded-xl shadow text-sm transition">
+                    Login to Admin Panel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex justify-end">
+        <div class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
+            <div class="bg-[#0d5c36] text-white p-4 flex justify-between items-center">
+                <h2 class="font-extrabold text-base flex items-center gap-2"><i class="fa-solid fa-basket-shopping"></i> Your Basket</h2>
+                <button onclick="toggleCart()" class="w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 divide-y divide-gray-100"></div>
+            <div class="p-4 bg-gray-50 border-t border-gray-200 space-y-3">
+                <div id="cartSavingsBanner" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-xl px-3 py-2 text-xs font-bold flex items-center justify-between">
+                    <span><i class="fa-solid fa-tags mr-1.5 text-green-600"></i>Total Savings</span>
+                    <span>₹<span id="cartSavings">0</span></span>
+                </div>
+                <div class="flex justify-between font-extrabold text-base text-gray-900">
+                    <span>Total Amount:</span>
+                    <span>₹<span id="cartTotal">0</span></span>
+                </div>
+                <button onclick="openCheckoutModal()" class="w-full bg-[#0d5c36] hover:bg-[#094327] text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center space-x-2 transition">
+                    <i class="fa-solid fa-money-bill-wave text-lg"></i>
+                    <span>Place Order (Cash on Delivery)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COD Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl text-center space-y-3 max-h-[95vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-black text-base text-gray-900">Cash on Delivery Checkout</h3>
+                <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div id="orderSummaryBox" class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 text-left text-[11px] text-gray-700 max-h-24 overflow-y-auto space-y-1"></div>
+
+            <div>
+                <p class="text-xs text-gray-500">Total Amount (Cash on Delivery)</p>
+                <p class="text-2xl font-black text-[#0d5c36]">₹<span id="checkoutAmountText">0</span></p>
+            </div>
+
+            <div id="customerDetailsSection" class="text-left space-y-2.5 border-t pt-2.5">
+                <div class="bg-green-50 border border-green-200 text-green-800 rounded-lg px-3 py-2 text-xs font-bold flex items-center space-x-2">
+                    <i class="fa-solid fa-money-bill-wave text-green-600"></i>
+                    <span>Payment Method: Cash on Delivery (COD)</span>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">Customer Name:</label>
+                    <input type="text" id="customerName" placeholder="Aapka poora naam"
+                        oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                        class="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-[#84c225] focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">Mobile / WhatsApp Number (10-digit):</label>
+                    <input type="tel" id="customerPhone" maxlength="10" placeholder="e.g. 9876543210"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                        class="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-[#84c225] focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">Delivery Location / Address:</label>
+                    <textarea id="customerLocation" rows="3" placeholder="House No., Colony, Landmark, Jaipur"
+                        class="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-[#84c225] focus:outline-none"></textarea>
+                </div>
+
+                <button id="confirmCodBtn" onclick="submitCodOrder()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-xl shadow text-xs transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Confirm Order (Cash on Delivery)</span>
+                </button>
+            </div>
+
+            <div id="orderConfirmedSection" class="hidden space-y-4 border-t pt-5 pb-2 text-center">
+                <div class="flex justify-center">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl shadow-sm">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </div>
+                <h4 class="text-xl font-black text-green-700">Order has been confirmed!</h4>
+                <p class="text-xs text-gray-600 leading-relaxed" id="confirmedDetailsText"></p>
+
+                <button onclick="closeAndResetStore()" class="w-full bg-[#0d5c36] hover:bg-[#094327] text-white font-bold py-2.5 rounded-xl shadow text-xs transition">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (
+                e.key === 'F12' ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && (e.key === 'u' || e.key === 'U'))
+            ) {
+                e.preventDefault();
+            }
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const label = document.getElementById('toastMessage');
+            label.innerText = msg;
+            toast.classList.remove('hidden', 'toast-enter');
+            void toast.offsetWidth;
+            toast.classList.add('toast-enter');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 1800);
+        }
+
+        function getFormattedTotalWeight(sizeStr, qty) {
+            const s = String(sizeStr || '').toLowerCase();
+            const match = s.match(/(\d+(?:\.\d+)?)\s*(kg|g|gm|gram|grams|pc|pcs|pack)?/i);
+            if (!match) return `${qty} x ${sizeStr}`;
+
+            const val = parseFloat(match[1]);
+            const unit = (match[2] || '').toLowerCase();
+
+            if (unit === 'kg') return `${+(val * qty).toFixed(2)} kg`;
+            if (unit === 'g' || unit === 'gm' || unit === 'gram' || unit === 'grams') {
+                const totalGrams = val * qty;
+                return totalGrams >= 1000 ? `${+(totalGrams / 1000).toFixed(2)} kg` : `${totalGrams} g`;
+            }
+            if (unit === 'pc' || unit === 'pcs') {
+                const totalPcs = val * qty;
+                return `${totalPcs} ${totalPcs > 1 ? 'pcs' : 'pc'}`;
+            }
+            if (unit === 'pack') {
+                const totalPacks = val * qty;
+                return `${totalPacks} ${totalPacks > 1 ? 'packs' : 'pack'}`;
+            }
+            return `${qty} x ${sizeStr}`;
+        }
+
+        function getDiscountPercent(price, mrp) {
+            if (!mrp || mrp <= price) return 0;
+            return Math.round(((mrp - price) / mrp) * 100);
+        }
+
+        const infoModalEl = document.getElementById('infoModal');
+        infoModalEl.addEventListener('copy', e => e.preventDefault());
+        infoModalEl.addEventListener('cut', e => e.preventDefault());
+        infoModalEl.addEventListener('contextmenu', e => e.preventDefault());
+
+        const infoContents = {
+            about: {
+                title: "About Us",
+                body: `
+                    <p><strong>OM KSM</strong> is an online portal for fresh vegetables and fruits. You don't need to go anywhere to shop for these daily essentials. Just place your order and they will be delivered right to your doorstep within a few hours. It is known for its fast online home delivery.</p>
+                    <p>It features popular categories such as fruits, vegetables, and exotic veggies. We provide fresh fruits and vegetables.</p>
+                    <p>These vegetables and fruits are chemical-free and sourced from the best farms, so they don't cause any harm to your health. Our herbs and spices are so pure that they add amazing flavor to your food. You can buy vegetables online here at the fairest possible prices.</p>
+                `
+            },
+            refund: {
+                title: "Return & Refund Policy",
+                body: `
+                    <p>Orders placed before 5:00 PM IST will be delivered the morning by 10:00 AM IST. Please ensure that someone is available to receive the delivery.</p>
+                    <p>No refunds, cancellations, or re-deliveries will be provided if the customer is unavailable, the delivery address is incorrect, the premises are locked, the customer's phone is unreachable, or the delivery is refused.</p>
+                `
+            },
+            terms: {
+                title: "Terms & Conditions",
+                body: `<p>This agreement shall be governed by the laws of India. The High Court of Judicature at the Jaipur Bench of the Rajasthan High Court alone shall have jurisdiction.</p>`
+            },
+            privacy: {
+                title: "Privacy Policy",
+                body: `<p>We collect only your name, phone number, and delivery address to process and deliver your order. Your details are never sold or shared with third parties.</p>`
+            }
+        };
+
+        function openInfoModal(key) {
+            const info = infoContents[key];
+            if (!info) return;
+            document.getElementById('infoModalTitle').innerText = info.title;
+            document.getElementById('infoModalBody').innerHTML = info.body;
+            document.getElementById('infoModal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+        }
+
+        const defaultProducts = [
+            { id: 1, name: "Tomato - Hybrid (Loose)", category: "Fresh Vegetables", price: 45, mrp: 60, size: "1 kg", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80", rating: 4.2 },
+            { id: 2, name: "Onion (Loose)", category: "Fresh Vegetables", price: 38, mrp: 50, size: "1 kg", image: "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80", rating: 4.3 },
+            { id: 3, name: "Potato (Loose)", category: "Fresh Vegetables", price: 32, mrp: 40, size: "1 kg", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80", rating: 4.1 },
+            { id: 4, name: "Banana - Robusta", category: "Fresh Fruits", price: 55, mrp: 70, size: "1 kg", image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80", rating: 4.5 },
+            { id: 5, name: "Capsicum - Green", category: "Fresh Vegetables", price: 40, mrp: 55, size: "500 g", image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=600&q=80", rating: 4.0 },
+            { id: 6, name: "Apple - Royal Gala", category: "Fresh Fruits", price: 220, mrp: 300, size: "1 kg", image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80", rating: 4.6 },
+            { id: 7, name: "Carrot - Orange", category: "Fresh Vegetables", price: 50, mrp: 65, size: "1 kg", image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80", rating: 4.4 },
+            { id: 8, name: "Cucumber - Green", category: "Fresh Vegetables", price: 30, mrp: 42, size: "1 kg", image: "https://images.unsplash.com/photo-1449300079323-02e209ed9d3a?auto=format&fit=crop&w=600&q=80", rating: 4.1 },
+            { id: 9, name: "Lemon (Nimbu)", category: "Fresh Vegetables", price: 35, mrp: 48, size: "250 g", image: "https://images.unsplash.com/photo-1535759037177-1f29379555cb?auto=format&fit=crop&w=600&q=80", rating: 4.5 },
+            { id: 10, name: "Pomegranate (Anar)", category: "Fresh Fruits", price: 160, mrp: 210, size: "1 kg", image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80", rating: 4.7 },
+            { id: 11, name: "Cauliflower - Fresh", category: "Fresh Vegetables", price: 35, mrp: 48, size: "1 pc (approx 500g)", image: "https://images.unsplash.com/photo-1568584712270-d2e38202824e?auto=format&fit=crop&w=600&q=80", rating: 4.3 },
+            { id: 12, name: "Cabbage - Green", category: "Fresh Vegetables", price: 28, mrp: 38, size: "1 pc (approx 600g)", image: "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80", rating: 4.0 },
+            { id: 13, name: "Fresh Spinach (Palak)", category: "Fresh Vegetables", price: 20, mrp: 30, size: "250 g", image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80", rating: 4.4 },
+            { id: 14, name: "Green Chilli (Hari Mirch)", category: "Fresh Vegetables", price: 18, mrp: 25, size: "200 g", image: "https://images.unsplash.com/photo-1588258219512-68e0bc1a9b2b?auto=format&fit=crop&w=600&q=80", rating: 4.6 },
+            { id: 15, name: "Mango - Alphonso", category: "Fresh Fruits", price: 350, mrp: 450, size: "1 kg", image: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80", rating: 4.9 },
+            { id: 16, name: "Papaya - Raw & Ripened", category: "Fresh Fruits", price: 60, mrp: 85, size: "1 pc (approx 1 kg)", image: "https://images.unsplash.com/photo-1517282031656-42c4ad8c0765?auto=format&fit=crop&w=600&q=80", rating: 4.3 },
+            { id: 17, name: "Watermelon", category: "Fresh Fruits", price: 50, mrp: 75, size: "1 pc (approx 2 kg)", image: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=600&q=80", rating: 4.5 },
+            { id: 18, name: "Ginger (Adrak)", category: "Fresh Vegetables", price: 40, mrp: 55, size: "250 g", image: "https://images.unsplash.com/photo-1615485500704-8e990f9900f1?auto=format&fit=crop&w=600&q=80", rating: 4.4 },
+            { id: 19, name: "Broccoli", category: "Fresh Vegetables", price: 60, mrp: 85, size: "1 pc (approx 300g)", image: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&q=80", rating: 4.5 },
+            { id: 20, name: "Kiwi - Green", category: "Fresh Fruits", price: 120, mrp: 160, size: "3 pcs pack", image: "https://images.unsplash.com/photo-1585059896263-56f1f42b3644?auto=format&fit=crop&w=600&q=80", rating: 4.7 },
+            { id: 21, name: "Dragon Fruit", category: "Fresh Fruits", price: 140, mrp: 190, size: "1 pc (approx 350g)", image: "https://images.unsplash.com/photo-1527324793205-d2272c4737d2?auto=format&fit=crop&w=600&q=80", rating: 4.6 },
+            { id: 22, name: "Sweet Corn", category: "Fresh Vegetables", price: 35, mrp: 50, size: "2 pcs", image: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80", rating: 4.3 },
+            { id: 23, name: "Mosambi (Sweet Lime)", category: "Fresh Fruits", price: 80, mrp: 110, size: "1 kg", image: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80", rating: 4.4 },
+            { id: 24, name: "Fresh Mushroom - Button", category: "Fresh Vegetables", price: 55, mrp: 75, size: "200 g pack", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80", rating: 4.5 }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('omksm_products_v3')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('omksm_cart_v1')) || [];
+        let visitorLogs = JSON.parse(localStorage.getItem('omksm_visitors_v1')) || [];
+        let orderLogs = JSON.parse(localStorage.getItem('omksm_orders_v1')) || [];
+        let activeCategories = { 'All': true, 'Fresh Vegetables': true, 'Fresh Fruits': true };
+        let searchQuery = '';
+        let currentSort = 'featured';
+        let isAdminView = false;
+
+        function saveCart() {
+            localStorage.setItem('omksm_cart_v1', JSON.stringify(cart));
+        }
+
+        function updateCategoryCounts() {
+            const vegCount = products.filter(p => p.category === 'Fresh Vegetables').length;
+            const fruitCount = products.filter(p => p.category === 'Fresh Fruits').length;
+            const allEl = document.getElementById('catCountAll');
+            const vegEl = document.getElementById('catCountVeg');
+            const fruitEl = document.getElementById('catCountFruit');
+            if (allEl) allEl.innerText = products.length;
+            if (vegEl) vegEl.innerText = vegCount;
+            if (fruitEl) fruitEl.innerText = fruitCount;
+        }
+
+        function handleSort(e) {
+            currentSort = e.target.value;
+            renderProducts();
+        }
+
+        function selectCategory3D(cat) {
+            if (cat === 'All') {
+                activeCategories = { 'All': true, 'Fresh Vegetables': true, 'Fresh Fruits': true };
+            } else {
+                activeCategories = { 'All': false, 'Fresh Vegetables': false, 'Fresh Fruits': false };
+                activeCategories[cat] = true;
+            }
+            ['All', 'Fresh Vegetables', 'Fresh Fruits'].forEach(c => {
+                const el = document.getElementById('catCard-' + c);
+                if (!el) return;
+                if (c === cat) el.classList.add('active-cat');
+                else el.classList.remove('active-cat');
+            });
+            renderProducts();
+        }
+
+        function renderAdminDashboard() {
+            const totalVisits = visitorLogs.length;
+            const totalOrders = orderLogs.length;
+            const totalRevenue = orderLogs.reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+            document.getElementById('dashTotalVisits').innerText = totalVisits;
+            document.getElementById('dashTotalOrders').innerText = totalOrders;
+            document.getElementById('dashTotalRevenue').innerText = totalRevenue;
+
+            const ordersBody = document.getElementById('adminOrdersTable');
+            if (orderLogs.length === 0) {
+                ordersBody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-gray-400">Abhi tak koi order nahi aaya hai.</td></tr>`;
+            } else {
+                ordersBody.innerHTML = [...orderLogs].reverse().map((o, revIdx) => {
+                    const realIdx = orderLogs.length - 1 - revIdx;
+                    const isConfirmed = o.paymentStatus === 'Confirmed';
+                    return `
+                    <tr class="hover:bg-gray-50 align-top">
+                        <td class="p-3 whitespace-nowrap text-gray-500">${o.time}</td>
+                        <td class="p-3 font-bold text-gray-800">${o.name}</td>
+                        <td class="p-3 text-gray-700">${o.phone}</td>
+                        <td class="p-3 text-gray-600 max-w-[200px] whitespace-pre-wrap">${o.address}</td>
+                        <td class="p-3 text-gray-700 max-w-[220px]">${o.items}</td>
+                        <td class="p-3 font-black text-[#0d5c36] whitespace-nowrap">₹${o.total} (COD)</td>
+                        <td class="p-3 whitespace-nowrap">
+                            ${o.mapLink
+                                ? `<a href="${o.mapLink}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-bold">
+                                     <i class="fa-solid fa-location-dot mr-1"></i>View Map
+                                   </a>`
+                                : `<span class="text-gray-400">N/A</span>`
+                            }
+                        </td>
+                        <td class="p-3 whitespace-nowrap">
+                            ${isConfirmed
+                                ? `<div class="space-y-1">
+                                     <span class="inline-block bg-green-100 text-green-800 font-bold px-2 py-0.5 rounded text-[10px]">✓ Confirmed</span><br>
+                                     <button onclick="confirmAdminPayment(${realIdx}, this)" class="text-[10px] text-[#25D366] hover:underline font-bold">
+                                         <i class="fa-brands fa-whatsapp mr-1"></i>Resend Bill (PDF)
+                                     </button>
+                                   </div>`
+                                : `<button onclick="confirmAdminPayment(${realIdx}, this)" class="bg-green-600 hover:bg-green-700 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] shadow transition">
+                                     Confirm & Send Bill
+                                   </button>`
+                            }
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+
+            const visitorsBody = document.getElementById('adminVisitorsTable');
+            if (visitorLogs.length === 0) {
+                visitorsBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-gray-400">Abhi tak koi visitor record nahi hua hai.</td></tr>`;
+            } else {
+                visitorsBody.innerHTML = [...visitorLogs].reverse().map((v, idx) => `
+                    <tr class="hover:bg-gray-50">
+                        <td class="p-3 text-gray-400">${visitorLogs.length - idx}</td>
+                        <td class="p-3 whitespace-nowrap text-gray-600">${v.time}</td>
+                        <td class="p-3 font-semibold text-gray-800">${v.name || 'Guest Visitor'}</td>
+                        <td class="p-3 text-gray-700">${v.location}</td>
+                        <td class="p-3 text-gray-500">${v.ip}</td>
+                        <td class="p-3 text-gray-500 max-w-[220px] truncate" title="${v.device}">${v.device}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        async function confirmAdminPayment(orderIndex, btnEl) {
+            const o = orderLogs[orderIndex];
+            if (!o) return;
+
+            const originalText = btnEl ? btnEl.innerHTML : "";
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = "Sending PDF...";
+            }
+
+            try {
+                const res = await fetch("/api/send-whatsapp-pdf", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(o)
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.ok) {
+                    alert("Send Error: " + (data.error || "WhatsApp API se PDF bill nahi gaya."));
+                    return;
+                }
+
+                o.paymentStatus = 'Confirmed';
+                localStorage.setItem('omksm_orders_v1', JSON.stringify(orderLogs));
+                renderAdminDashboard();
+                alert(data.message || "PDF bill customer ke WhatsApp par send ho gaya!");
+            } catch (err) {
+                alert("Server error: Flask backend running hai ya nahi check karein.");
+                console.error(err);
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = originalText;
+                }
+            }
+        }
+
+        function downloadExcelReport() {
+            const wb = XLSX.utils.book_new();
+            const totalRevenue = orderLogs.reduce((sum, o) => sum + Number(o.total || 0), 0);
+            const dashData = [
+                ["OMKSM Fruits & Vegetables — Live Admin Report"],
+                ["Generated On", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })],
+                [],
+                ["Metric", "Value"],
+                ["Total Visiting Users", visitorLogs.length],
+                ["Total Orders", orderLogs.length],
+                ["Total Order Value (₹)", totalRevenue],
+                ["Total Products in Store", products.length]
+            ];
+            const wsDash = XLSX.utils.aoa_to_sheet(dashData);
+            wsDash['!cols'] = [{ wch: 28 }, { wch: 28 }];
+            XLSX.utils.book_append_sheet(wb, wsDash, "Dashboard");
+
+            const orderRows = orderLogs.map(o => ({
+                "Time": o.time || "",
+                "Customer Name": o.name || "",
+                "Mobile": o.phone || "",
+                "Address": o.address || "",
+                "Items (with kg/g/pc)": o.items || "",
+                "Payment Method": "Cash on Delivery",
+                "Payment Status": o.paymentStatus || "Pending",
+                "Total (₹)": Number(o.total || 0),
+                "Tracking Map Link": o.mapLink || ""
+            }));
+            const wsOrders = XLSX.utils.json_to_sheet(
+                orderRows.length ? orderRows : [{ "Time": "", "Customer Name": "", "Mobile": "", "Address": "", "Items (with kg/g/pc)": "", "Payment Method": "", "Payment Status": "", "Total (₹)": "", "Tracking Map Link": "" }]
+            );
+            XLSX.utils.book_append_sheet(wb, wsOrders, "Order Details");
+
+            const visitorRows = visitorLogs.map((v, i) => ({
+                "#": i + 1,
+                "Visit Time": v.time || "",
+                "Visitor Name / Status": v.name || "Guest Visitor",
+                "Location": v.location || "",
+                "IP Address": v.ip || "",
+                "Device / Browser": v.device || ""
+            }));
+            const wsVisitors = XLSX.utils.json_to_sheet(
+                visitorRows.length ? visitorRows : [{ "#": "", "Visit Time": "", "Visitor Name / Status": "", "Location": "", "IP Address": "", "Device / Browser": "" }]
+            );
+            XLSX.utils.book_append_sheet(wb, wsVisitors, "Visitor Information");
+
+            const prodRows = products.map(p => ({
+                "ID": p.id,
+                "Product Name": p.name,
+                "Category": p.category,
+                "Selling Price (₹)": p.price,
+                "MRP (₹)": p.mrp,
+                "Size / Weight": p.size,
+                "Rating": p.rating || 4.5
+            }));
+            const wsProducts = XLSX.utils.json_to_sheet(prodRows);
+            XLSX.utils.book_append_sheet(wb, wsProducts, "Products Inventory");
+
+            XLSX.writeFile(wb, "OMKSM_Live_Report.xlsx");
+        }
+
+        function importProductsFromExcel(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const wb = XLSX.read(data, { type: 'array' });
+                    const sheetName = wb.SheetNames.includes("Products Inventory") ? "Products Inventory" : wb.SheetNames[0];
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName]);
+                    if (!rows || rows.length === 0) {
+                        alert("Excel file khaali hai ya format sahi nahi hai.");
+                        return;
+                    }
+                    let importedCount = 0;
+                    rows.forEach((row, idx) => {
+                        const name = row["Product Name"] || row["name"] || row["Name"];
+                        const price = parseFloat(row["Selling Price (₹)"] || row["Price"] || row["price"]);
+                        if (!name || isNaN(price)) return;
+                        const id = row["ID"] || row["id"] || (Date.now() + idx);
+                        const category = row["Category"] || row["category"] || "Fresh Vegetables";
+                        const mrp = parseFloat(row["MRP (₹)"] || row["MRP"] || row["mrp"] || price);
+                        const size = row["Size / Weight"] || row["Size"] || row["size"] || "1 kg";
+                        const rating = parseFloat(row["Rating"] || row["rating"] || 4.5);
+
+                        const existingIdx = products.findIndex(p => p.id == id || p.name.toLowerCase() === String(name).toLowerCase());
+                        if (existingIdx !== -1) {
+                            products[existingIdx] = { ...products[existingIdx], name: String(name), category: String(category), price, mrp, size: String(size), rating };
+                        } else {
+                            products.push({ id: Number(id), name: String(name), category: String(category), price, mrp, size: String(size), image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80", rating });
+                        }
+                        importedCount++;
+                    });
+                    localStorage.setItem('omksm_products_v3', JSON.stringify(products));
+                    renderAdminTable();
+                    renderProducts();
+                    renderAdminDashboard();
+                    alert(`${importedCount} products successfully import/update ho gaye!`);
+                } catch (err) {
+                    alert("Excel file read karne mein error aaya.");
+                } finally {
+                    e.target.value = "";
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCart();
+            renderAdminTable();
+            renderAdminDashboard();
+
+            // Refresh ke baad bhi Admin Panel open rakhne ke liye
+            if (sessionStorage.getItem('omksm_is_admin') === 'true' || window.location.hash === '#admin') {
+                applyAdminViewState(true);
+            }
+        });
+
+        function promptAdminPassword() {
+            if (isAdminView) { toggleView(); return; }
+            document.getElementById('passwordModal').classList.remove('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('adminPasswordInput').focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+        }
+
+        function verifyPassword(e) {
+            e.preventDefault();
+            if (document.getElementById('adminPasswordInput').value === '7777') {
+                closePasswordModal();
+                toggleView();
+            } else {
+                alert("Incorrect password!");
+                document.getElementById('adminPasswordInput').value = '';
+            }
+        }
+
+        function applyAdminViewState(showAdmin) {
+            isAdminView = !!showAdmin;
+            sessionStorage.setItem('omksm_is_admin', isAdminView ? 'true' : 'false');
+
+            const storeView = document.getElementById('storeView');
+            const adminView = document.getElementById('adminView');
+            const toggleBtn = document.getElementById('viewToggleBtn');
+            const searchContainer = document.getElementById('searchContainer');
+            const cartBtn = document.getElementById('cartBtn');
+
+            if (isAdminView) {
+                storeView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                toggleBtn.innerHTML = `<i class="fa-solid fa-store text-[10px]"></i><span>Exit Admin</span>`;
+                searchContainer.classList.add('hidden');
+                cartBtn.classList.add('hidden');
+                if (window.location.hash !== '#admin') {
+                    history.replaceState(null, '', '#admin');
+                }
+                renderAdminDashboard();
+                renderAdminTable();
+            } else {
+                storeView.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                toggleBtn.innerHTML = `<i class="fa-solid fa-shield-halved text-[10px]"></i><span>Admin Panel</span>`;
+                searchContainer.classList.remove('hidden');
+                cartBtn.classList.remove('hidden');
+                if (window.location.hash === '#admin') {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+                renderProducts();
+            }
+        }
+
+        function toggleView() {
+            applyAdminViewState(!isAdminView);
+        }
+
+        function renderProducts() {
+            updateCategoryCounts();
+            const grid = document.getElementById('productGrid');
+            let filtered = products.filter(p => {
+                const matchCat = activeCategories['All'] || activeCategories[p.category];
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (currentSort === 'price-low') filtered.sort((a, b) => a.price - b.price);
+            else if (currentSort === 'price-high') filtered.sort((a, b) => b.price - a.price);
+            else if (currentSort === 'discount') filtered.sort((a, b) => getDiscountPercent(b.price, b.mrp) - getDiscountPercent(a.price, a.mrp));
+            else if (currentSort === 'rating') filtered.sort((a, b) => (b.rating || 4.5) - (a.rating || 4.5));
+
+            document.getElementById('itemCountLabel').innerText = `Showing ${filtered.length} fresh items`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-gray-200 text-center py-14 text-gray-500">
+                    <i class="fa-solid fa-magnifying-glass text-3xl text-gray-300 mb-3 block"></i>
+                    <p class="font-bold text-gray-700">No products found</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const cartItem = cart.find(item => item.id === p.id);
+                const qty = cartItem ? cartItem.qty : 0;
+                const discount = getDiscountPercent(p.price, p.mrp);
+                const rating = (p.rating || 4.4).toFixed(1);
+
+                return `
+                    <div class="product-card bg-white rounded-2xl border border-gray-200/80 p-3 sm:p-3.5 flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-32 sm:h-36 w-full rounded-xl overflow-hidden mb-3 bg-gray-100">
+                                <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                                ${discount > 0 ? `<span class="absolute top-2 left-2 bg-[#0d5c36] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-lg shadow-sm">${discount}% OFF</span>` : ''}
+                                <span class="absolute bottom-2 right-2 bg-white/95 backdrop-blur-xs text-gray-800 text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow-xs flex items-center gap-0.5">
+                                    <i class="fa-solid fa-star text-amber-400 text-[9px]"></i> ${rating}
+                                </span>
+                            </div>
+                            <p class="text-[10px] font-semibold uppercase tracking-wider text-gray-400">${p.category}</p>
+                            <h3 class="font-bold text-xs sm:text-sm text-gray-900 mt-0.5 line-clamp-2 leading-snug">${p.name}</h3>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-md mt-1.5">${p.size}</span>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-gray-100">
+                            <div class="flex items-baseline justify-between mb-2.5">
+                                <div class="flex items-baseline space-x-1.5">
+                                    <span class="text-sm sm:text-base font-extrabold text-gray-900">₹${p.price}</span>
+                                    ${p.mrp > p.price ? `<span class="text-[11px] text-gray-400 line-through">₹${p.mrp}</span>` : ''}
+                                </div>
+                                ${p.mrp > p.price ? `<span class="text-[10px] font-bold text-green-700">Save ₹${p.mrp - p.price}</span>` : ''}
+                            </div>
+                            ${qty === 0 ? `
+                                <button onclick="addToCart(${p.id})" class="w-full bg-[#f39c12] hover:bg-[#e67e22] active:scale-95 text-white font-bold py-2 rounded-xl text-[11px] sm:text-xs uppercase tracking-wide shadow-xs transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> Add
+                                </button>
+                            ` : `
+                                <div class="flex items-center justify-between bg-[#0d5c36] text-white rounded-xl p-1 shadow-xs">
+                                    <button onclick="changeQty(${p.id}, -1)" class="w-7 h-7 bg-white/15 hover:bg-white/25 rounded-lg font-bold transition">-</button>
+                                    <span class="font-bold text-xs">${qty}</span>
+                                    <button onclick="changeQty(${p.id}, 1)" class="w-7 h-7 bg-white/15 hover:bg-white/25 rounded-lg font-bold transition">+</button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminProductTable');
+            document.getElementById('adminTotalCount').innerText = `${products.length} items`;
+            tbody.innerHTML = products.map(p => `
+                <tr class="hover:bg-gray-50">
+                    <td class="p-3 flex items-center space-x-2">
+                        <img src="${p.image}" class="w-9 h-9 object-cover bg-gray-50 rounded border">
+                        <div>
+                            <p class="font-bold text-gray-800">${p.name}</p>
+                            <p class="text-[11px] text-gray-400">${p.size}</p>
+                        </div>
+                    </td>
+                    <td class="p-3 text-gray-600">${p.category}</td>
+                    <td class="p-3 font-bold text-gray-900">₹${p.price} <span class="text-gray-400 font-normal line-through text-[10px]">₹${p.mrp}</span></td>
+                    <td class="p-3 space-x-1">
+                        <button onclick="editProduct(${p.id})" class="bg-blue-50 hover:bg-blue-100 text-blue-600 px-2.5 py-1.5 rounded-lg font-bold text-xs transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteProduct(${p.id})" class="bg-red-50 hover:bg-red-100 text-red-600 px-2.5 py-1.5 rounded-lg font-bold text-xs transition"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function handleSaveProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editProductId').value;
+            const name = document.getElementById('newProdName').value;
+            const category = document.getElementById('newProdCat').value;
+            const price = parseFloat(document.getElementById('newProdPrice').value);
+            const mrp = parseFloat(document.getElementById('newProdMrp').value);
+            const size = document.getElementById('newProdSize').value;
+            const fileInput = document.getElementById('newProdImageFile');
+            const existingImage = document.getElementById('existingImage').value;
+
+            const saveRecord = (imageUrl) => {
+                if (editId) {
+                    const index = products.findIndex(p => p.id == editId);
+                    if (index !== -1) {
+                        products[index] = { id: Number(editId), name, category, price, mrp, size, image: imageUrl || existingImage, rating: products[index].rating || 4.5 };
+                    }
+                    alert("Product updated successfully!");
+                } else {
+                    products.push({ id: Date.now(), name, category, price, mrp, size, image: imageUrl || "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80", rating: 4.5 });
+                    alert("Product added successfully!");
+                }
+                localStorage.setItem('omksm_products_v3', JSON.stringify(products));
+                renderAdminTable();
+                renderProducts();
+                resetForm();
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = ev => saveRecord(ev.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                saveRecord(existingImage);
+            }
+        }
+
+        function editProduct(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('existingImage').value = p.image;
+            document.getElementById('newProdName').value = p.name;
+            document.getElementById('newProdCat').value = p.category;
+            document.getElementById('newProdPrice').value = p.price;
+            document.getElementById('newProdMrp').value = p.mrp;
+            document.getElementById('newProdSize').value = p.size;
+            document.getElementById('newProdImageFile').value = '';
+            document.getElementById('formTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-blue-600 mr-2"></i> Edit Product (ID: ${p.id})`;
+            document.getElementById('saveBtn').innerText = "Update Product";
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('editProductId').value = '';
+            document.getElementById('existingImage').value = '';
+            document.querySelector('#adminView form').reset();
+            document.getElementById('formTitle').innerHTML = `<i class="fa-solid fa-plus-circle text-[#84c225] mr-2"></i> Add New Product`;
+            document.getElementById('saveBtn').innerText = "Add Product";
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
+
+        function deleteProduct(id) {
+            if (confirm("Are you sure you want to delete this product?")) {
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('omksm_products_v3', JSON.stringify(products));
+                renderAdminTable();
+                renderProducts();
+            }
+        }
+
+        function addToCart(id) {
+            const p = products.find(prod => prod.id === id);
+            const item = cart.find(i => i.id === id);
+            if (item) item.qty += 1;
+            else cart.push({ id, qty: 1 });
+            saveCart();
+            renderProducts();
+            updateCart();
+            if (p) showToast(`${p.name} added to basket`);
+        }
+
+        function changeQty(id, delta) {
+            const index = cart.findIndex(i => i.id === id);
+            if (index !== -1) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) cart.splice(index, 1);
+            }
+            saveCart();
+            renderProducts();
+            updateCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            renderProducts();
+            updateCart();
+        }
+
+        function updateCart() {
+            let totalItems = 0, subtotal = 0, totalMrp = 0;
+            cart.forEach(item => {
+                const p = products.find(prod => prod.id === item.id);
+                if (p) {
+                    totalItems += item.qty;
+                    subtotal += p.price * item.qty;
+                    totalMrp += (p.mrp || p.price) * item.qty;
+                }
+            });
+
+            const savings = Math.max(0, totalMrp - subtotal);
+            document.getElementById('cartCount').innerText = totalItems;
+            document.getElementById('cartTotal').innerText = subtotal;
+            const headerTotalEl = document.getElementById('headerCartTotal');
+            if (headerTotalEl) headerTotalEl.innerText = subtotal;
+
+            const savingsBanner = document.getElementById('cartSavingsBanner');
+            const savingsEl = document.getElementById('cartSavings');
+            if (savings > 0) {
+                savingsEl.innerText = savings;
+                savingsBanner.classList.remove('hidden');
+            } else {
+                savingsBanner.classList.add('hidden');
+            }
+
+            const cartList = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartList.innerHTML = `<div class="text-center py-16 text-gray-400 text-sm">
+                    <i class="fa-solid fa-basket-shopping text-4xl text-gray-200 mb-3 block"></i>
+                    <p class="font-bold text-gray-600">Your basket is empty</p>
+                </div>`;
+                return;
+            }
+
+            cartList.innerHTML = cart.map(item => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return '';
+                const totalWeight = getFormattedTotalWeight(p.size, item.qty);
+                return `
+                    <div class="pt-3 flex items-center space-x-3">
+                        <img src="${p.image}" class="w-14 h-14 object-cover bg-gray-50 rounded-xl border border-gray-200 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-bold text-gray-900 truncate">${p.name}</h4>
+                            <p class="text-[11px] text-gray-500">₹${p.price}/${p.size} · Total: <strong>${totalWeight}</strong></p>
+                            <div class="flex items-center space-x-2 mt-1.5">
+                                <button onclick="changeQty(${p.id}, -1)" class="w-6 h-6 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-md text-xs font-bold leading-none">-</button>
+                                <span class="text-xs font-bold">${item.qty}</span>
+                                <button onclick="changeQty(${p.id}, 1)" class="w-6 h-6 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-md text-xs font-bold leading-none">+</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end space-y-1.5">
+                            <span class="font-extrabold text-sm text-gray-900">₹${p.price * item.qty}</span>
+                            <button onclick="removeFromCart(${p.id})" class="text-red-500 hover:text-red-700 text-[11px] font-semibold flex items-center space-x-1">
+                                <i class="fa-solid fa-trash-can"></i><span>Remove</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('hidden');
+        }
+
+        function handleSearch(e) {
+            searchQuery = e.target.value;
+            renderProducts();
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) { alert("Your basket is empty!"); return; }
+            document.getElementById('checkoutAmountText').innerText = document.getElementById('cartTotal').innerText;
+            document.getElementById('orderSummaryBox').innerHTML = `<p class="font-bold text-gray-900 mb-1">Order Summary:</p>` + cart.map(item => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return '';
+                return `<div class="flex justify-between"><span>${p.name} — ${getFormattedTotalWeight(p.size, item.qty)}</span><span class="font-bold">₹${p.price * item.qty}</span></div>`;
+            }).join('');
+            document.getElementById('customerDetailsSection').classList.remove('hidden');
+            document.getElementById('orderConfirmedSection').classList.add('hidden');
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        function validateCustomerDetails() {
+            const custName = document.getElementById('customerName').value.trim();
+            const custPhone = document.getElementById('customerPhone').value.trim();
+            const custLocation = document.getElementById('customerLocation').value.trim();
+            if (!custName || !/^[a-zA-Z\s]+$/.test(custName)) {
+                alert("Please enter a valid Name (only letters)!");
+                return null;
+            }
+            if (custPhone.length !== 10 || isNaN(custPhone)) {
+                alert("Please enter a valid 10-digit WhatsApp number!");
+                return null;
+            }
+            if (!custLocation) {
+                alert("Please enter your Delivery Location / Address!");
+                return null;
+            }
+            return { custName, custPhone, custLocation };
+        }
+
+        function getNextInvoiceNumber() {
+            let lastNo = parseInt(localStorage.getItem('omksm_invoice_counter') || '0', 10) + 1;
+            localStorage.setItem('omksm_invoice_counter', String(lastNo));
+            return `OMKSM-${String(lastNo).padStart(4, '0')}`;
+        }
+
+        async function submitCodOrder() {
+            const details = validateCustomerDetails();
+            if (!details) return;
+            const { custName, custPhone, custLocation } = details;
+            const total = document.getElementById('cartTotal').innerText;
+            const orderTime = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+            const invoiceNo = getNextInvoiceNumber();
+            const typedMapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(custLocation)}`;
+
+            const itemLines = cart.map(item => {
+                const p = products.find(prod => prod.id === item.id);
+                return p ? `${p.name} — ${getFormattedTotalWeight(p.size, item.qty)} = ₹${p.price * item.qty}` : '';
+            }).filter(Boolean);
+
+            orderLogs.push({
+                invoiceNo, time: orderTime, name: custName, phone: custPhone, address: custLocation,
+                items: `[${invoiceNo}] ${itemLines.join(', ')}`, itemsMultiline: itemLines.join('\n'),
+                total: Number(total), mapLink: typedMapLink, paymentStatus: 'Pending'
+            });
+            localStorage.setItem('omksm_orders_v1', JSON.stringify(orderLogs));
+
+            if (visitorLogs.length > 0) {
+                visitorLogs[visitorLogs.length - 1].name = custName;
+                visitorLogs[visitorLogs.length - 1].location = custLocation;
+                localStorage.setItem('omksm_visitors_v1', JSON.stringify(visitorLogs));
+            }
+            renderAdminDashboard();
+
+            fetch("https://formsubmit.co/ajax/omksm2019@gmail.com", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: `NEW COD ORDER ${invoiceNo} — ₹${total} | ${custName}`,
+                    Invoice_No: invoiceNo, Date_Time: orderTime, Customer_Name: custName,
+                    Mobile_Number: custPhone, Delivery_Address: custLocation,
+                    Tracking_Map_Link: typedMapLink, Order_Bill_Items: itemLines.join(', '),
+                    Total_Amount: `₹${total}`, Payment_Method: "Cash on Delivery (COD)"
+                })
+            }).catch(err => console.error("Bill email error:", err));
+
+            document.getElementById('customerDetailsSection').classList.add('hidden');
+            document.getElementById('confirmedDetailsText').innerText =
+                `Thank you, ${custName}! Aapka COD order (${invoiceNo}) confirm ho gaya hai. Payment confirmation ke baad aapko WhatsApp par PDF bill bhej diya jayega.`;
+            document.getElementById('orderConfirmedSection').classList.remove('hidden');
+
+            cart = [];
+            saveCart();
+            renderProducts();
+            updateCart();
+        }
+
+        function closeAndResetStore() {
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerLocation').value = '';
+            closeCheckoutModal();
+            toggleCart();
+        }
+
+        (async function trackVisitor() {
+            if (sessionStorage.getItem('omksm_visit_logged')) return;
+            sessionStorage.setItem('omksm_visit_logged', 'true');
+            let approxLocation = "Unknown", ipAddress = "Unknown";
+            const visitTime = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+            try {
+                const data = await (await fetch("https://ipapi.co/json/")).json();
+                if (data && data.city) {
+                    approxLocation = `${data.city}, ${data.region}, ${data.country_name}`;
+                    ipAddress = data.ip || "Unknown";
+                }
+            } catch (e) {}
+            visitorLogs.push({ time: visitTime, name: "Guest Visitor", location: approxLocation, ip: ipAddress, device: navigator.userAgent });
+            localStorage.setItem('omksm_visitors_v1', JSON.stringify(visitorLogs));
+            renderAdminDashboard();
+            fetch("https://formsubmit.co/ajax/omksm2019@gmail.com", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({ _subject: "New Visitor on OMKSM Website", Visit_Time: visitTime, Approx_Location: approxLocation, IP_Address: ipAddress, Device_Browser: navigator.userAgent, Page_URL: window.location.href })
+            }).catch(() => {});
+        })();
+    </script>
+</body>
+</html>
