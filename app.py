@@ -10,9 +10,11 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
+from reportlab.graphics.shapes import Drawing, Circle, String
 
 app = Flask(__name__)
 
+MAX_PRODUCTS_LIMIT = 200
 PRODUCTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "products.json")
 
 
@@ -23,16 +25,92 @@ def load_saved_products():
             with open(PRODUCTS_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 if isinstance(data, list) and len(data) > 0:
-                    return data
+                    return data[:MAX_PRODUCTS_LIMIT]
         except Exception:
             pass
     return None
 
 
 def save_products_to_file(products_list):
-    """Persist updated products list to products.json."""
+    """Persist updated products list (up to 200 items) to products.json."""
+    trimmed_list = products_list[:MAX_PRODUCTS_LIMIT]
     with open(PRODUCTS_FILE, "w", encoding="utf-8") as f:
-        json.dump(products_list, f, ensure_ascii=False, indent=2)
+        json.dump(trimmed_list, f, ensure_ascii=False, indent=2)
+    return len(trimmed_list)
+
+
+def create_omksm_logo(size=64) -> Drawing:
+    """Create the circular OM KSM Fruits & Vegetables vector logo for the PDF."""
+    d = Drawing(size, size)
+    scale = size / 120.0
+
+    def cx(x):
+        return x * scale
+
+    def cy(y):
+        return (120 - y) * scale
+
+    d.add(
+        Circle(
+            cx(60),
+            cy(60),
+            56 * scale,
+            fillColor=colors.white,
+            strokeColor=colors.HexColor("#e5e7eb"),
+            strokeWidth=1 * scale,
+        )
+    )
+
+    dots = [
+        (60, 10, 6, "#f39c12"), (76, 13, 5.5, "#84c225"), (91, 21, 6, "#e74c3c"),
+        (102, 34, 5.5, "#f1c40f"), (109, 49, 6, "#689f38"), (110, 65, 5.5, "#e67e22"),
+        (104, 81, 6, "#27ae60"), (93, 94, 5.5, "#c0392b"), (78, 104, 6, "#f39c12"),
+        (60, 109, 6.5, "#84c225"), (42, 104, 6, "#e74c3c"), (27, 94, 5.5, "#8e44ad"),
+        (16, 81, 6, "#2ecc71"), (10, 65, 5.5, "#f1c40f"), (11, 49, 6, "#e67e22"),
+        (18, 34, 5.5, "#c0392b"), (29, 21, 6, "#689f38"), (44, 13, 5.5, "#f39c12"),
+        (68, 10, 2.5, "#0d5c36"), (84, 16, 2.5, "#0d5c36"), (98, 27, 2.5, "#0d5c36"),
+        (107, 42, 2.5, "#0d5c36"), (107, 73, 2.5, "#0d5c36"), (86, 100, 2.5, "#0d5c36"),
+        (34, 100, 2.5, "#0d5c36"), (13, 73, 2.5, "#0d5c36"), (13, 42, 2.5, "#0d5c36"),
+        (36, 16, 2.5, "#0d5c36"),
+    ]
+    for x, y, r, hex_col in dots:
+        d.add(Circle(cx(x), cy(y), r * scale, fillColor=colors.HexColor(hex_col), strokeColor=None))
+
+    d.add(
+        String(
+            cx(60),
+            cy(47),
+            "OM KSM",
+            textAnchor="middle",
+            fontName="Helvetica-Bold",
+            fontSize=13 * scale,
+            fillColor=colors.HexColor("#b91c1c"),
+        )
+    )
+    d.add(
+        String(
+            cx(60),
+            cy(64),
+            "FRUITS &",
+            textAnchor="middle",
+            fontName="Helvetica-Bold",
+            fontSize=11.5 * scale,
+            fillColor=colors.HexColor("#e67e22"),
+        )
+    )
+    d.add(
+        String(
+            cx(60),
+            cy(79),
+            "VEGETABLES",
+            textAnchor="middle",
+            fontName="Helvetica-Bold",
+            fontSize=11 * scale,
+            fillColor=colors.HexColor("#4d7c0f"),
+        )
+    )
+
+    return d
 
 
 def extract_invoice_no(order: dict) -> str:
@@ -82,31 +160,31 @@ def parse_item_lines(items_multiline: str, fallback_items: str = ""):
 
 
 def build_invoice_pdf(order: dict) -> io.BytesIO:
-    """Generate a clean A4 PDF invoice in memory."""
+    """Generate a clean A4 PDF invoice in memory with logo & refund policy."""
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(
         buffer,
         pagesize=A4,
         rightMargin=36,
         leftMargin=36,
-        topMargin=36,
-        bottomMargin=36,
+        topMargin=32,
+        bottomMargin=32,
     )
 
     styles = getSampleStyleSheet()
     title_style = ParagraphStyle(
         "OmksmTitle",
         parent=styles["Heading1"],
-        fontSize=20,
+        fontSize=19,
         textColor=colors.HexColor("#0d5c36"),
-        spaceAfter=4,
+        spaceAfter=3,
     )
     subtitle_style = ParagraphStyle(
         "OmksmSub",
         parent=styles["Normal"],
-        fontSize=10,
+        fontSize=9.5,
         textColor=colors.HexColor("#4b5563"),
-        spaceAfter=12,
+        leading=13,
     )
     section_style = ParagraphStyle(
         "SectionHead",
@@ -116,17 +194,48 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
         spaceBefore=10,
         spaceAfter=6,
     )
+    policy_title_style = ParagraphStyle(
+        "PolicyTitle",
+        parent=styles["Normal"],
+        fontSize=9.5,
+        textColor=colors.HexColor("#0d5c36"),
+        fontName="Helvetica-Bold",
+        spaceAfter=3,
+    )
+    policy_body_style = ParagraphStyle(
+        "PolicyBody",
+        parent=styles["Normal"],
+        fontSize=8.5,
+        textColor=colors.HexColor("#374151"),
+        leading=12,
+    )
     normal_style = styles["Normal"]
 
     elements = []
 
-    elements.append(Paragraph("OM KSM FRUITS & VEGETABLES", title_style))
-    elements.append(
+    logo = create_omksm_logo(size=66)
+    header_text = [
+        Paragraph("OM KSM FRUITS &amp; VEGETABLES", title_style),
         Paragraph(
-            "Fresh Farm Produce | Jaipur, Rajasthan (302026) | Phone: +91 90575 55576 | Email: omksm2019@gmail.com",
+            "Fresh Farm Produce | Jaipur, Rajasthan (302026)<br/>"
+            "Phone: +91 90575 55576 | Email: omksm2019@gmail.com | Web: omksm.com",
             subtitle_style,
+        ),
+    ]
+    header_table = Table([[logo, header_text]], colWidths=[1.05 * inch, 5.95 * inch])
+    header_table.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+                ("LINEBELOW", (0, 0), (-1, -1), 1.5, colors.HexColor("#0d5c36")),
+            ]
         )
     )
+    elements.append(header_table)
+    elements.append(Spacer(1, 12))
 
     invoice_no = extract_invoice_no(order)
     order_time = str(order.get("time") or datetime.now().strftime("%d/%m/%Y, %I:%M %p"))
@@ -196,12 +305,39 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
         )
     )
     elements.append(items_table)
-    elements.append(Spacer(1, 20))
+    elements.append(Spacer(1, 18))
+
+    policy_content = [
+        Paragraph("Return &amp; Refund Policy", policy_title_style),
+        Paragraph(
+            "&bull; Orders placed before 5:00 PM IST will be delivered the morning by 10:00 AM IST. "
+            "Please ensure that someone is available to receive the delivery.<br/>"
+            "&bull; No refunds, cancellations, or re-deliveries will be provided if the customer is unavailable, "
+            "the delivery address is incorrect, the premises are locked, the customer's phone is unreachable, "
+            "or the delivery is refused.",
+            policy_body_style,
+        ),
+    ]
+    policy_table = Table([[policy_content]], colWidths=[7.0 * inch])
+    policy_table.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f8fafc")),
+                ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
+                ("TOPPADDING", (0, 0), (-1, -1), 8),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+                ("LEFTPADDING", (0, 0), (-1, -1), 10),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+            ]
+        )
+    )
+    elements.append(policy_table)
+    elements.append(Spacer(1, 14))
 
     elements.append(
         Paragraph(
-            "Thank you for shopping with OM KSM Fruits & Vegetables! Fresh, chemical-free farm produce delivered across Jaipur.",
-            ParagraphStyle("FooterNote", parent=styles["Normal"], fontSize=9, textColor=colors.HexColor("#6b7280")),
+            "Thank you for shopping with OM KSM Fruits &amp; Vegetables! Fresh, chemical-free farm produce delivered across Jaipur.",
+            ParagraphStyle("FooterNote", parent=styles["Normal"], fontSize=8.5, textColor=colors.HexColor("#6b7280"), alignment=1),
         )
     )
 
@@ -218,7 +354,12 @@ def home():
 @app.route("/api/products", methods=["GET"])
 def get_products():
     saved = load_saved_products()
-    response = make_response(jsonify({"products": saved if saved is not None else []}))
+    response = make_response(
+        jsonify({
+            "products": saved if saved is not None else [],
+            "limit": MAX_PRODUCTS_LIMIT,
+        })
+    )
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "0"
@@ -232,8 +373,12 @@ def save_products():
         products_list = payload.get("products")
         if not isinstance(products_list, list):
             return jsonify({"error": "Invalid products list"}), 400
-        save_products_to_file(products_list)
-        return jsonify({"status": "ok", "count": len(products_list)})
+        saved_count = save_products_to_file(products_list)
+        return jsonify({
+            "status": "ok",
+            "count": saved_count,
+            "limit": MAX_PRODUCTS_LIMIT,
+        })
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
