@@ -3,7 +3,6 @@ import re
 from datetime import datetime
 from flask import Flask, render_template, request, jsonify, send_file
 
-# PDF generation using reportlab
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
@@ -13,15 +12,28 @@ from reportlab.lib.units import inch
 app = Flask(__name__)
 
 
+def extract_invoice_no(order: dict) -> str:
+    """Extract Invoice No from order['invoiceNo'] or fallback to [OMKSM-XXXX] inside items."""
+    inv = str(order.get("invoiceNo") or "").strip()
+    if inv:
+        return inv
+
+    items_str = str(order.get("items") or "").strip()
+    match = re.match(r"^\[(.*?)\]", items_str)
+    if match and match.group(1).strip():
+        return match.group(1).strip()
+
+    return "OMKSM-0001"
+
+
 def parse_item_lines(items_multiline: str, fallback_items: str = ""):
     """
     Parse item lines like:
-    'Tomato - Hybrid (Loose) — 4 kg = ₹180'
-    into structured rows for the PDF table.
+    'Tomato - Hybrid (Loose) — 2 kg = ₹90'
+    ONLY splitting on em-dash (—) or en-dash (–), NOT on hyphen (-) inside product names.
     """
     raw = (items_multiline or "").strip()
     if not raw and fallback_items:
-        # Remove [OMKSM-0001] prefix if present
         cleaned = re.sub(r"^\[.*?\]\s*", "", fallback_items)
         raw = "\n".join([part.strip() for part in cleaned.split(",") if part.strip()])
 
@@ -32,7 +44,7 @@ def parse_item_lines(items_multiline: str, fallback_items: str = ""):
             continue
 
         match = re.match(
-            r"^(.*?)\s*[—–-]\s*([^=]+?)\s*=\s*(?:₹|Rs\.?)?\s*(\d+(?:\.\d+)?)\s*$",
+            r"^(.*?)\s*[—–]\s*([^=]+?)\s*=\s*(?:₹|Rs\.?)?\s*(\d+(?:\.\d+)?)\s*$",
             line,
             re.IGNORECASE,
         )
@@ -85,7 +97,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
 
     elements = []
 
-    # Header
     elements.append(Paragraph("OM KSM FRUITS & VEGETABLES", title_style))
     elements.append(
         Paragraph(
@@ -94,7 +105,7 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
         )
     )
 
-    invoice_no = str(order.get("invoiceNo") or "OMKSM-0001")
+    invoice_no = extract_invoice_no(order)
     order_time = str(order.get("time") or datetime.now().strftime("%d/%m/%Y, %I:%M %p"))
     cust_name = str(order.get("name") or "Customer")
     cust_phone = str(order.get("phone") or "N/A")
@@ -106,7 +117,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
     except (ValueError, TypeError):
         total_str = f"Rs. {total_val}"
 
-    # Invoice & Customer Info Table
     info_data = [
         [Paragraph(f"<b>Invoice No:</b> {invoice_no}", normal_style), Paragraph(f"<b>Date/Time:</b> {order_time}", normal_style)],
         [Paragraph(f"<b>Customer Name:</b> {cust_name}", normal_style), Paragraph(f"<b>Mobile:</b> {cust_phone}", normal_style)],
@@ -130,7 +140,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
     elements.append(info_table)
     elements.append(Spacer(1, 14))
 
-    # Order Items Table
     elements.append(Paragraph("Order Summary", section_style))
     item_rows = parse_item_lines(order.get("itemsMultiline", ""), order.get("items", ""))
 
@@ -166,7 +175,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
     elements.append(items_table)
     elements.append(Spacer(1, 20))
 
-    # Footer Note
     elements.append(
         Paragraph(
             "Thank you for shopping with OM KSM Fruits & Vegetables! Fresh, chemical-free farm produce delivered across Jaipur.",
@@ -192,7 +200,7 @@ def download_bill_pdf():
             return jsonify({"error": "Order data missing hai."}), 400
 
         pdf_buffer = build_invoice_pdf(order_data)
-        raw_inv = str(order_data.get("invoiceNo") or "OMKSM-BILL")
+        raw_inv = extract_invoice_no(order_data)
         safe_no = re.sub(r"[^A-Za-z0-9_-]", "", raw_inv) or "OMKSM-BILL"
 
         return send_file(
