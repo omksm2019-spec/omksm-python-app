@@ -1,7 +1,7 @@
 import io
 import re
 from datetime import datetime
-from flask import Flask, render_template, request, jsonify, send_file
+from flask import Flask, render_template, request, jsonify, send_file, make_response
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -13,6 +13,36 @@ from reportlab.graphics.shapes import Drawing, Circle, String
 app = Flask(__name__)
 
 
+def get_all_products():
+    """Return the store product list for /api/products."""
+    return [
+        {"id": 1, "name": "Tomato - Hybrid (Loose)", "category": "Fresh Vegetables", "price": 45, "mrp": 60, "size": "1 kg", "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80", "rating": 4.2},
+        {"id": 2, "name": "Onion (Loose)", "category": "Fresh Vegetables", "price": 38, "mrp": 50, "size": "1 kg", "image": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80", "rating": 4.3},
+        {"id": 3, "name": "Potato (Loose)", "category": "Fresh Vegetables", "price": 32, "mrp": 40, "size": "1 kg", "image": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80", "rating": 4.1},
+        {"id": 4, "name": "Banana - Robusta", "category": "Fresh Fruits", "price": 55, "mrp": 70, "size": "1 kg", "image": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80", "rating": 4.5},
+        {"id": 5, "name": "Capsicum - Green", "category": "Fresh Vegetables", "price": 40, "mrp": 55, "size": "500 g", "image": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=600&q=80", "rating": 4.0},
+        {"id": 6, "name": "Apple - Royal Gala", "category": "Fresh Fruits", "price": 220, "mrp": 300, "size": "1 kg", "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80", "rating": 4.6},
+        {"id": 7, "name": "Carrot - Orange", "category": "Fresh Vegetables", "price": 50, "mrp": 65, "size": "1 kg", "image": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80", "rating": 4.4},
+        {"id": 8, "name": "Cucumber - Green", "category": "Fresh Vegetables", "price": 30, "mrp": 42, "size": "1 kg", "image": "https://images.unsplash.com/photo-1449300079323-02e209ed9d3a?auto=format&fit=crop&w=600&q=80", "rating": 4.1},
+        {"id": 9, "name": "Lemon (Nimbu)", "category": "Fresh Vegetables", "price": 35, "mrp": 48, "size": "250 g", "image": "https://images.unsplash.com/photo-1535759037177-1f29379555cb?auto=format&fit=crop&w=600&q=80", "rating": 4.5},
+        {"id": 10, "name": "Pomegranate (Anar)", "category": "Fresh Fruits", "price": 160, "mrp": 210, "size": "1 kg", "image": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80", "rating": 4.7},
+        {"id": 11, "name": "Cauliflower - Fresh", "category": "Fresh Vegetables", "price": 35, "mrp": 48, "size": "1 pc (approx 500g)", "image": "https://images.unsplash.com/photo-1568584712270-d2e38202824e?auto=format&fit=crop&w=600&q=80", "rating": 4.3},
+        {"id": 12, "name": "Cabbage - Green", "category": "Fresh Vegetables", "price": 28, "mrp": 38, "size": "1 pc (approx 600g)", "image": "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80", "rating": 4.0},
+        {"id": 13, "name": "Fresh Spinach (Palak)", "category": "Fresh Vegetables", "price": 20, "mrp": 30, "size": "250 g", "image": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80", "rating": 4.4},
+        {"id": 14, "name": "Green Chilli (Hari Mirch)", "category": "Fresh Vegetables", "price": 18, "mrp": 25, "size": "200 g", "image": "https://images.unsplash.com/photo-1588258219512-68e0bc1a9b2b?auto=format&fit=crop&w=600&q=80", "rating": 4.6},
+        {"id": 15, "name": "Mango - Alphonso", "category": "Fresh Fruits", "price": 350, "mrp": 450, "size": "1 kg", "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80", "rating": 4.9},
+        {"id": 16, "name": "Papaya - Raw & Ripened", "category": "Fresh Fruits", "price": 60, "mrp": 85, "size": "1 pc (approx 1 kg)", "image": "https://images.unsplash.com/photo-1517282031656-42c4ad8c0765?auto=format&fit=crop&w=600&q=80", "rating": 4.3},
+        {"id": 17, "name": "Watermelon", "category": "Fresh Fruits", "price": 50, "mrp": 75, "size": "1 pc (approx 2 kg)", "image": "https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=600&q=80", "rating": 4.5},
+        {"id": 18, "name": "Ginger (Adrak)", "category": "Fresh Vegetables", "price": 40, "mrp": 55, "size": "250 g", "image": "https://images.unsplash.com/photo-1615485500704-8e990f9900f1?auto=format&fit=crop&w=600&q=80", "rating": 4.4},
+        {"id": 19, "name": "Broccoli", "category": "Fresh Vegetables", "price": 60, "mrp": 85, "size": "1 pc (approx 300g)", "image": "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&q=80", "rating": 4.5},
+        {"id": 20, "name": "Kiwi - Green", "category": "Fresh Fruits", "price": 120, "mrp": 160, "size": "3 pcs pack", "image": "https://images.unsplash.com/photo-1585059896263-56f1f42b3644?auto=format&fit=crop&w=600&q=80", "rating": 4.7},
+        {"id": 21, "name": "Dragon Fruit", "category": "Fresh Fruits", "price": 140, "mrp": 190, "size": "1 pc (approx 350g)", "image": "https://images.unsplash.com/photo-1527324793205-d2272c4737d2?auto=format&fit=crop&w=600&q=80", "rating": 4.6},
+        {"id": 22, "name": "Sweet Corn", "category": "Fresh Vegetables", "price": 35, "mrp": 50, "size": "2 pcs", "image": "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80", "rating": 4.3},
+        {"id": 23, "name": "Mosambi (Sweet Lime)", "category": "Fresh Fruits", "price": 80, "mrp": 110, "size": "1 kg", "image": "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80", "rating": 4.4},
+        {"id": 24, "name": "Fresh Mushroom - Button", "category": "Fresh Vegetables", "price": 55, "mrp": 75, "size": "200 g pack", "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80", "rating": 4.5},
+    ]
+
+
 def create_omksm_logo(size=64) -> Drawing:
     """Create the circular OM KSM Fruits & Vegetables vector logo for the PDF."""
     d = Drawing(size, size)
@@ -22,13 +52,10 @@ def create_omksm_logo(size=64) -> Drawing:
         return x * scale
 
     def cy(y):
-        # Flip Y-axis because ReportLab Drawing origin (0,0) is bottom-left
         return (120 - y) * scale
 
-    # Outer white circle with light border
     d.add(Circle(cx(60), cy(60), 56 * scale, fillColor=colors.white, strokeColor=colors.HexColor("#e5e7eb"), strokeWidth=1 * scale))
 
-    # Colorful outer dots (matching website SVG logo)
     dots = [
         (60, 10, 6, "#f39c12"), (76, 13, 5.5, "#84c225"), (91, 21, 6, "#e74c3c"),
         (102, 34, 5.5, "#f1c40f"), (109, 49, 6, "#689f38"), (110, 65, 5.5, "#e67e22"),
@@ -44,7 +71,6 @@ def create_omksm_logo(size=64) -> Drawing:
     for x, y, r, hex_col in dots:
         d.add(Circle(cx(x), cy(y), r * scale, fillColor=colors.HexColor(hex_col), strokeColor=None))
 
-    # Center text
     d.add(String(cx(60), cy(47), "OM KSM", textAnchor="middle", fontName="Helvetica-Bold", fontSize=13 * scale, fillColor=colors.HexColor("#b91c1c")))
     d.add(String(cx(60), cy(64), "FRUITS &", textAnchor="middle", fontName="Helvetica-Bold", fontSize=11.5 * scale, fillColor=colors.HexColor("#e67e22")))
     d.add(String(cx(60), cy(79), "VEGETABLES", textAnchor="middle", fontName="Helvetica-Bold", fontSize=11 * scale, fillColor=colors.HexColor("#4d7c0f")))
@@ -152,7 +178,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
 
     elements = []
 
-    # --- HEADER WITH COMPANY LOGO ---
     logo = create_omksm_logo(size=66)
     header_text = [
         Paragraph("OM KSM FRUITS &amp; VEGETABLES", title_style),
@@ -177,7 +202,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
     elements.append(header_table)
     elements.append(Spacer(1, 12))
 
-    # --- INVOICE & CUSTOMER INFO ---
     invoice_no = extract_invoice_no(order)
     order_time = str(order.get("time") or datetime.now().strftime("%d/%m/%Y, %I:%M %p"))
     cust_name = str(order.get("name") or "Customer")
@@ -213,7 +237,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
     elements.append(info_table)
     elements.append(Spacer(1, 14))
 
-    # --- ORDER ITEMS TABLE ---
     elements.append(Paragraph("Order Summary", section_style))
     item_rows = parse_item_lines(order.get("itemsMultiline", ""), order.get("items", ""))
 
@@ -249,7 +272,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
     elements.append(items_table)
     elements.append(Spacer(1, 18))
 
-    # --- RETURN & REFUND POLICY BOX ---
     policy_content = [
         Paragraph("Return &amp; Refund Policy", policy_title_style),
         Paragraph(
@@ -277,7 +299,6 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
     elements.append(policy_table)
     elements.append(Spacer(1, 14))
 
-    # --- FOOTER ---
     elements.append(
         Paragraph(
             "Thank you for shopping with OM KSM Fruits &amp; Vegetables! Fresh, chemical-free farm produce delivered across Jaipur.",
@@ -293,6 +314,17 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
+@app.route("/api/products", methods=["GET"])
+def get_products():
+    response = make_response(jsonify({
+        "products": get_all_products()
+    }))
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
 
 
 @app.route("/api/download-bill-pdf", methods=["POST"])
