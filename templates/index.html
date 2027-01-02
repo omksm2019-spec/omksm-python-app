@@ -1419,7 +1419,20 @@
             renderAdminDashboard();
 
             // Fresh products server se fetch karein (no-cache)
-            loadProductsFromServer();
+            //loadProductsFromServer();
+            document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCart();
+            renderAdminTable();
+            renderAdminDashboard();
+
+            // Fresh products server se fetch karein (no-cache)
+            // loadProductsFromServer();   <-- is line ko hata dein ya // laga dein
+
+            if (sessionStorage.getItem('omksm_is_admin') === 'true' || window.location.hash === '#admin') {
+                applyAdminViewState(true);
+            }
+        });
 
             if (sessionStorage.getItem('omksm_is_admin') === 'true' || window.location.hash === '#admin') {
                 applyAdminViewState(true);
