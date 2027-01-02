@@ -1420,6 +1420,7 @@
 
             // Fresh products server se fetch karein (no-cache)
             //loadProductsFromServer();
+            localStorage.removeItem('omksm_products_v3'); location.reload(true);
             document.addEventListener('DOMContentLoaded', () => {
             renderProducts();
             updateCart();
