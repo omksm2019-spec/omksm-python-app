@@ -433,6 +433,7 @@
                         <thead class="bg-gray-50 text-gray-600 uppercase font-bold sticky top-0">
                             <tr>
                                 <th class="p-3">Time</th>
+                                <th class="p-3">Invoice No</th>
                                 <th class="p-3">Customer Name</th>
                                 <th class="p-3">Mobile</th>
                                 <th class="p-3">Address</th>
@@ -975,14 +976,16 @@
 
             const ordersBody = document.getElementById('adminOrdersTable');
             if (orderLogs.length === 0) {
-                ordersBody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-gray-400">Abhi tak koi order nahi aaya hai.</td></tr>`;
+                ordersBody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-gray-400">Abhi tak koi order nahi aaya hai.</td></tr>`;
             } else {
                 ordersBody.innerHTML = [...orderLogs].reverse().map((o, revIdx) => {
                     const realIdx = orderLogs.length - 1 - revIdx;
                     const isConfirmed = o.paymentStatus === 'Confirmed';
+                    const invNo = o.invoiceNo || (String(o.items || '').match(/^\[(.*?)\]/)?.[1] || 'N/A');
                     return `
                     <tr class="hover:bg-gray-50 align-top">
                         <td class="p-3 whitespace-nowrap text-gray-500">${o.time}</td>
+                        <td class="p-3 whitespace-nowrap font-bold text-[#0d5c36]">${invNo}</td>
                         <td class="p-3 font-bold text-gray-800">${o.name}</td>
                         <td class="p-3 text-gray-700">${o.phone}</td>
                         <td class="p-3 text-gray-600 max-w-[200px] whitespace-pre-wrap">${o.address}</td>
@@ -1254,6 +1257,7 @@
 
             const orderRows = orderLogs.map(o => ({
                 "Time": o.time || "",
+                "Invoice No": o.invoiceNo || (String(o.items || '').match(/^\[(.*?)\]/)?.[1] || ""),
                 "Customer Name": o.name || "",
                 "Mobile": o.phone || "",
                 "Address": o.address || "",
@@ -1264,7 +1268,7 @@
                 "Tracking Map Link": o.mapLink || ""
             }));
             const wsOrders = XLSX.utils.json_to_sheet(
-                orderRows.length ? orderRows : [{ "Time": "", "Customer Name": "", "Mobile": "", "Address": "", "Items (with kg/g/pc)": "", "Payment Method": "", "Payment Status": "", "Total (₹)": "", "Tracking Map Link": "" }]
+                orderRows.length ? orderRows : [{ "Time": "", "Invoice No": "", "Customer Name": "", "Mobile": "", "Address": "", "Items (with kg/g/pc)": "", "Payment Method": "", "Payment Status": "", "Total (₹)": "", "Tracking Map Link": "" }]
             );
             XLSX.utils.book_append_sheet(wb, wsOrders, "Order Details");
 
