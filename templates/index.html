@@ -729,14 +729,54 @@
         </div>
     </div>
 
-    <!-- Edit Bill & Download PDF Modal (Live Auto-Save + Auto-Price Calculation) -->
+    <!-- Edit Bill & Download PDF Modal (Live Auto-Save + Auto-Price Calculation + Logo + Refund Policy) -->
     <div id="editBillModal" onclick="if(event.target===this) closeEditBillModal()"
          class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b pb-2.5">
-                <h3 class="font-extrabold text-base text-[#0d5c36]">
-                    <i class="fa-solid fa-file-invoice mr-1.5"></i> Edit Bill &amp; Download PDF
-                </h3>
+            <!-- Header with OM KSM Company Logo -->
+            <div class="flex justify-between items-center border-b-2 border-[#0d5c36] pb-3">
+                <div class="flex items-center gap-3">
+                    <svg viewBox="0 0 120 120" class="h-12 w-12 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-label="OM KSM Fruits & Vegetables">
+                        <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+                        <circle cx="60" cy="10" r="6" fill="#f39c12"/>
+                        <circle cx="76" cy="13" r="5.5" fill="#84c225"/>
+                        <circle cx="91" cy="21" r="6" fill="#e74c3c"/>
+                        <circle cx="102" cy="34" r="5.5" fill="#f1c40f"/>
+                        <circle cx="109" cy="49" r="6" fill="#689f38"/>
+                        <circle cx="110" cy="65" r="5.5" fill="#e67e22"/>
+                        <circle cx="104" cy="81" r="6" fill="#27ae60"/>
+                        <circle cx="93" cy="94" r="5.5" fill="#c0392b"/>
+                        <circle cx="78" cy="104" r="6" fill="#f39c12"/>
+                        <circle cx="60" cy="109" r="6.5" fill="#84c225"/>
+                        <circle cx="42" cy="104" r="6" fill="#e74c3c"/>
+                        <circle cx="27" cy="94" r="5.5" fill="#8e44ad"/>
+                        <circle cx="16" cy="81" r="6" fill="#2ecc71"/>
+                        <circle cx="10" cy="65" r="5.5" fill="#f1c40f"/>
+                        <circle cx="11" cy="49" r="6" fill="#e67e22"/>
+                        <circle cx="18" cy="34" r="5.5" fill="#c0392b"/>
+                        <circle cx="29" cy="21" r="6" fill="#689f38"/>
+                        <circle cx="44" cy="13" r="5.5" fill="#f39c12"/>
+                        <circle cx="68" cy="10" r="2.5" fill="#0d5c36"/>
+                        <circle cx="84" cy="16" r="2.5" fill="#0d5c36"/>
+                        <circle cx="98" cy="27" r="2.5" fill="#0d5c36"/>
+                        <circle cx="107" cy="42" r="2.5" fill="#0d5c36"/>
+                        <circle cx="107" cy="73" r="2.5" fill="#0d5c36"/>
+                        <circle cx="86" cy="100" r="2.5" fill="#0d5c36"/>
+                        <circle cx="34" cy="100" r="2.5" fill="#0d5c36"/>
+                        <circle cx="13" cy="73" r="2.5" fill="#0d5c36"/>
+                        <circle cx="13" cy="42" r="2.5" fill="#0d5c36"/>
+                        <circle cx="36" cy="16" r="2.5" fill="#0d5c36"/>
+                        <text x="60" y="47" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#b91c1c">OM KSM</text>
+                        <text x="60" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#e67e22">FRUITS &</text>
+                        <text x="60" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#4d7c0f">VEGETABLES</text>
+                    </svg>
+                    <div class="leading-tight">
+                        <h3 class="font-extrabold text-sm sm:text-base text-[#0d5c36]">
+                            OM KSM FRUITS &amp; VEGETABLES
+                        </h3>
+                        <p class="text-[10px] text-gray-500">Fresh Farm Produce · Jaipur (302026) · +91 90575 55576</p>
+                    </div>
+                </div>
                 <button type="button" onclick="closeEditBillModal()" class="text-gray-400 hover:text-gray-600">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
@@ -781,6 +821,13 @@
                 <label class="block font-bold text-gray-700 mb-1">Total Amount (₹ COD)</label>
                 <input type="number" id="editBillTotal" oninput="autoSaveEditedBill(false)"
                        class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-[#0d5c36] focus:outline-none focus:ring-2 focus:ring-[#84c225]">
+            </div>
+
+            <!-- Return & Refund Policy Box -->
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-[11px] text-gray-600 space-y-1 leading-relaxed">
+                <p class="font-bold text-[#0d5c36]">Return &amp; Refund Policy</p>
+                <p>&bull; Orders placed before 5:00 PM IST will be delivered the morning by 10:00 AM IST. Please ensure that someone is available to receive the delivery.</p>
+                <p>&bull; No refunds, cancellations, or re-deliveries will be provided if the customer is unavailable, the delivery address is incorrect, the premises are locked, the customer's phone is unreachable, or the delivery is refused.</p>
             </div>
 
             <div class="flex flex-wrap gap-2 pt-2 border-t">
