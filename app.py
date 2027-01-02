@@ -1,7 +1,9 @@
 import io
+import json
+import os
 import re
 from datetime import datetime
-from flask import Flask, render_template, request, jsonify, send_file
+from flask import Flask, render_template, request, jsonify, send_file, make_response
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -10,6 +12,27 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
 
 app = Flask(__name__)
+
+PRODUCTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "products.json")
+
+
+def load_saved_products():
+    """Load products from products.json if present; return None if not saved yet."""
+    if os.path.exists(PRODUCTS_FILE):
+        try:
+            with open(PRODUCTS_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, list) and len(data) > 0:
+                    return data
+        except Exception:
+            pass
+    return None
+
+
+def save_products_to_file(products_list):
+    """Persist updated products list to products.json."""
+    with open(PRODUCTS_FILE, "w", encoding="utf-8") as f:
+        json.dump(products_list, f, ensure_ascii=False, indent=2)
 
 
 def extract_invoice_no(order: dict) -> str:
@@ -190,6 +213,29 @@ def build_invoice_pdf(order: dict) -> io.BytesIO:
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
+@app.route("/api/products", methods=["GET"])
+def get_products():
+    saved = load_saved_products()
+    response = make_response(jsonify({"products": saved if saved is not None else []}))
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
+
+
+@app.route("/api/products", methods=["POST"])
+def save_products():
+    try:
+        payload = request.get_json(force=True, silent=True) or {}
+        products_list = payload.get("products")
+        if not isinstance(products_list, list):
+            return jsonify({"error": "Invalid products list"}), 400
+        save_products_to_file(products_list)
+        return jsonify({"status": "ok", "count": len(products_list)})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/api/download-bill-pdf", methods=["POST"])
