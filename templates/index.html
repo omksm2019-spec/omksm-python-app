@@ -272,7 +272,6 @@
                             <span class="text-[10px] font-bold text-[#0d5c36] bg-green-50 px-2 py-0.5 rounded-full">3D</span>
                         </h3>
                         <div class="cat-3d-wrap grid grid-cols-3 lg:grid-cols-1 gap-2.5 lg:gap-3">
-                            <!-- All Items 3D Card -->
                             <button type="button" id="catCard-All" onclick="selectCategory3D('All')"
                                 class="cat-3d-card active-cat w-full text-left p-2.5 lg:p-3 rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 flex flex-col lg:flex-row items-center justify-between gap-2">
                                 <div class="flex flex-col lg:flex-row items-center gap-2 lg:gap-3 min-w-0">
@@ -287,7 +286,6 @@
                                 <span class="cat-badge text-[10px] font-black bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full shrink-0" id="catCountAll">0</span>
                             </button>
 
-                            <!-- Fresh Vegetables 3D Card -->
                             <button type="button" id="catCard-Fresh Vegetables" onclick="selectCategory3D('Fresh Vegetables')"
                                 class="cat-3d-card w-full text-left p-2.5 lg:p-3 rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-green-50/60 flex flex-col lg:flex-row items-center justify-between gap-2">
                                 <div class="flex flex-col lg:flex-row items-center gap-2 lg:gap-3 min-w-0">
@@ -302,7 +300,6 @@
                                 <span class="cat-badge text-[10px] font-black bg-green-100 text-[#0d5c36] px-2 py-0.5 rounded-full shrink-0" id="catCountVeg">0</span>
                             </button>
 
-                            <!-- Fresh Fruits 3D Card -->
                             <button type="button" id="catCard-Fresh Fruits" onclick="selectCategory3D('Fresh Fruits')"
                                 class="cat-3d-card w-full text-left p-2.5 lg:p-3 rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-orange-50/70 flex flex-col lg:flex-row items-center justify-between gap-2">
                                 <div class="flex flex-col lg:flex-row items-center gap-2 lg:gap-3 min-w-0">
@@ -338,20 +335,12 @@
                         </div>
                     </div>
 
-                    <!-- Trust Badges -->
                     <div class="hidden lg:block bg-white p-4 rounded-2xl shadow-sm border border-gray-200/80 space-y-3 text-xs">
                         <div class="flex items-start space-x-2.5">
                             <div class="w-7 h-7 rounded-lg bg-green-50 text-[#0d5c36] flex items-center justify-center shrink-0"><i class="fa-solid fa-seedling"></i></div>
                             <div>
                                 <p class="font-bold text-gray-800">Farm-to-Home Quality</p>
                                 <p class="text-gray-500 text-[11px]">Sorted & cleaned before packing</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-2.5">
-                            <div class="w-7 h-7 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-file-invoice"></i></div>
-                            <div>
-                                <p class="font-bold text-gray-800">WhatsApp PDF Billing</p>
-                                <p class="text-gray-500 text-[11px]">Digital invoice sent after order</p>
                             </div>
                         </div>
                     </div>
@@ -388,7 +377,7 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col md:flex-row justify-between items-center">
                 <div>
                     <h1 class="text-2xl font-black text-gray-900"><i class="fa-solid fa-lock text-[#0d5c36] mr-2"></i> Omksm Admin Panel</h1>
-                    <p class="text-xs text-gray-500 mt-1">Dashboard, Visitor Info, Order Details, Location Tracking & Auto WhatsApp PDF Billing. Email: omksm2019@gmail.com</p>
+                    <p class="text-xs text-gray-500 mt-1">Dashboard, Visitor Info, Order Details, Bill Editing &amp; Direct PDF Download. Email: omksm2019@gmail.com</p>
                 </div>
                 <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
                     <button onclick="downloadExcelReport()" class="bg-[#0d5c36] hover:bg-[#094327] text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow flex items-center space-x-1.5">
@@ -436,7 +425,7 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
                 <div class="flex flex-wrap justify-between items-center mb-4 pb-2 border-b gap-2">
                     <h3 class="font-bold text-base text-gray-900">
-                        <i class="fa-solid fa-receipt text-orange-500 mr-2"></i> Order Details & Location Tracking
+                        <i class="fa-solid fa-receipt text-orange-500 mr-2"></i> Order Details &amp; Location Tracking
                     </h3>
                 </div>
                 <div class="overflow-x-auto max-h-[360px]">
@@ -739,6 +728,74 @@
         </div>
     </div>
 
+    <!-- Edit Bill & Download PDF Modal (Live Auto-Save + Auto-Price Calculation) -->
+    <div id="editBillModal" onclick="if(event.target===this) closeEditBillModal()"
+         class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-2.5">
+                <h3 class="font-extrabold text-base text-[#0d5c36]">
+                    <i class="fa-solid fa-file-invoice mr-1.5"></i> Edit Bill &amp; Download PDF
+                </h3>
+                <button type="button" onclick="closeEditBillModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <input type="hidden" id="editBillIndex">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Invoice No</label>
+                    <input type="text" id="editBillInvoiceNo" oninput="autoSaveEditedBill(false)"
+                           class="w-full border border-gray-300 rounded-xl px-3 py-2 bg-gray-50 font-bold focus:outline-none focus:ring-2 focus:ring-[#84c225]">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Customer Name</label>
+                    <input type="text" id="editBillName" oninput="autoSaveEditedBill(false)"
+                           class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#84c225]">
+                </div>
+            </div>
+
+            <div class="text-xs">
+                <label class="block font-bold text-gray-700 mb-1">Mobile Number (10-digit)</label>
+                <input type="tel" id="editBillPhone" maxlength="12" placeholder="e.g. 9876543210"
+                       oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoSaveEditedBill(false)"
+                       class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#84c225]">
+            </div>
+
+            <div class="text-xs">
+                <label class="block font-bold text-gray-700 mb-1">Delivery Address</label>
+                <textarea id="editBillAddress" rows="2" oninput="autoSaveEditedBill(false)"
+                          class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#84c225]"></textarea>
+            </div>
+
+            <div class="text-xs">
+                <label class="block font-bold text-gray-700 mb-1">Items (har line par ek item: Name — qty = Rs. amount)</label>
+                <textarea id="editBillItems" rows="4" oninput="autoSaveEditedBill(true)"
+                          class="w-full border border-gray-300 rounded-xl px-3 py-2 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-[#84c225]"></textarea>
+                <p class="text-[10px] text-gray-400 mt-1">Qty badalne par (e.g. 1 kg → 4 kg) item rate aur total apne aap update ho jayenge.</p>
+            </div>
+
+            <div class="text-xs">
+                <label class="block font-bold text-gray-700 mb-1">Total Amount (₹ COD)</label>
+                <input type="number" id="editBillTotal" oninput="autoSaveEditedBill(false)"
+                       class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-[#0d5c36] focus:outline-none focus:ring-2 focus:ring-[#84c225]">
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t">
+                <button type="button" onclick="saveEditedBill(false)"
+                        class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-2.5 rounded-xl text-xs transition">
+                    Save Only
+                </button>
+                <button type="button" id="editBillDownloadBtn" onclick="saveEditedBill(true, this)"
+                        class="flex-1 bg-[#0d5c36] hover:bg-[#094327] text-white font-bold py-2.5 rounded-xl text-xs shadow transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-file-arrow-down text-sm"></i>
+                    <span>Save &amp; Download PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.addEventListener('keydown', e => {
@@ -943,13 +1000,21 @@
                             ${isConfirmed
                                 ? `<div class="space-y-1">
                                      <span class="inline-block bg-green-100 text-green-800 font-bold px-2 py-0.5 rounded text-[10px]">✓ Confirmed</span><br>
-                                     <button onclick="confirmAdminPayment(${realIdx}, this)" class="text-[10px] text-[#25D366] hover:underline font-bold">
-                                         <i class="fa-brands fa-whatsapp mr-1"></i>Resend Bill (PDF)
+                                     <button onclick="openEditBillModal(${realIdx})" class="text-[10px] text-blue-600 hover:underline font-bold">
+                                         <i class="fa-solid fa-pen-to-square mr-1"></i>Edit Bill
+                                     </button><br>
+                                     <button onclick="downloadBillPdf(${realIdx}, this)" class="text-[10px] text-[#0d5c36] hover:underline font-bold">
+                                         <i class="fa-solid fa-file-arrow-down mr-1"></i>Download Bill (PDF)
                                      </button>
                                    </div>`
-                                : `<button onclick="confirmAdminPayment(${realIdx}, this)" class="bg-green-600 hover:bg-green-700 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] shadow transition">
-                                     Confirm & Send Bill
-                                   </button>`
+                                : `<div class="space-y-1.5">
+                                     <button onclick="downloadBillPdf(${realIdx}, this)" class="bg-[#0d5c36] hover:bg-[#094327] text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] shadow transition">
+                                         <i class="fa-solid fa-file-arrow-down mr-1"></i>Download PDF
+                                     </button><br>
+                                     <button onclick="openEditBillModal(${realIdx})" class="text-[10px] text-blue-600 hover:underline font-bold">
+                                         <i class="fa-solid fa-pen-to-square mr-1"></i>Edit Bill
+                                     </button>
+                                   </div>`
                             }
                         </td>
                     </tr>`;
@@ -973,35 +1038,46 @@
             }
         }
 
-        async function confirmAdminPayment(orderIndex, btnEl) {
+        async function downloadBillPdf(orderIndex, btnEl) {
             const o = orderLogs[orderIndex];
             if (!o) return;
 
             const originalText = btnEl ? btnEl.innerHTML : "";
             if (btnEl) {
                 btnEl.disabled = true;
-                btnEl.innerHTML = "Sending PDF...";
+                btnEl.innerHTML = "Generating PDF...";
             }
 
             try {
-                const res = await fetch("/api/send-whatsapp-pdf", {
+                const res = await fetch("/api/download-bill-pdf", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(o)
                 });
-                const data = await res.json();
 
-                if (!res.ok || !data.ok) {
-                    alert("Send Error: " + (data.error || "WhatsApp API se PDF bill nahi gaya."));
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    alert("PDF Error: " + (errData.error || "PDF generate nahi ho payi."));
                     return;
                 }
+
+                const blob = await res.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                const safeNo = (o.invoiceNo || "OMKSM-BILL").replace(/[^A-Za-z0-9_-]/g, "");
+                a.href = url;
+                a.download = `${safeNo}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
 
                 o.paymentStatus = 'Confirmed';
                 localStorage.setItem('omksm_orders_v1', JSON.stringify(orderLogs));
                 renderAdminDashboard();
-                alert(data.message || "PDF bill customer ke WhatsApp par send ho gaya!");
+                showToast(`${safeNo}.pdf downloaded!`);
             } catch (err) {
-                alert("Server error: Flask backend running hai ya nahi check karein.");
+                alert("Server error: Flask backend check karein.");
                 console.error(err);
             } finally {
                 if (btnEl) {
@@ -1009,6 +1085,153 @@
                     btnEl.innerHTML = originalText;
                 }
             }
+        }
+
+        function openEditBillModal(orderIndex) {
+            const o = orderLogs[orderIndex];
+            if (!o) return;
+
+            document.getElementById('editBillIndex').value = orderIndex;
+            document.getElementById('editBillInvoiceNo').value = o.invoiceNo || 'OMKSM-0001';
+            document.getElementById('editBillName').value = o.name || '';
+            document.getElementById('editBillPhone').value = String(o.phone || '').replace(/\D/g, '').slice(-10);
+            document.getElementById('editBillAddress').value = o.address || '';
+
+            let itemsText = o.itemsMultiline || '';
+            if (!itemsText && o.items) {
+                itemsText = String(o.items).replace(/^\[.*?\]\s*/, '').split(',').map(s => s.trim()).join('\n');
+            }
+            document.getElementById('editBillItems').value = itemsText;
+            document.getElementById('editBillTotal').value = Number(o.total || 0);
+
+            document.getElementById('editBillModal').classList.remove('hidden');
+
+            // Modal khulte hi purane galat rates aur Total (COD) ko auto-recalculate karein
+            autoSaveEditedBill(true);
+        }
+
+        function closeEditBillModal() {
+            document.getElementById('editBillModal').classList.add('hidden');
+        }
+
+        function parseWeightToFactor(qtyStr, baseSizeStr) {
+            const parseQty = (str) => {
+                const m = String(str || '').toLowerCase().match(/(\d+(?:\.\d+)?)\s*(kg|g|gm|gram|grams|pc|pcs|pack|packs)?/i);
+                if (!m) return null;
+                const val = parseFloat(m[1]);
+                const unit = (m[2] || '').toLowerCase();
+                if (unit === 'kg') return { amount: val * 1000, type: 'weight' };
+                if (unit === 'g' || unit === 'gm' || unit === 'gram' || unit === 'grams') return { amount: val, type: 'weight' };
+                if (unit === 'pc' || unit === 'pcs') return { amount: val, type: 'count' };
+                if (unit === 'pack' || unit === 'packs') return { amount: val, type: 'pack' };
+                return { amount: val, type: 'other' };
+            };
+
+            const q = parseQty(qtyStr);
+            const b = parseQty(baseSizeStr);
+            if (!q || !b || b.amount === 0) return null;
+            if (q.type !== b.type) return null;
+            return q.amount / b.amount;
+        }
+
+        function getBaseUnitInfo(itemName, fallbackQtyStr, fallbackAmount) {
+            const cleanName = String(itemName || '').trim().toLowerCase();
+            const matchedProd = products.find(p => p.name.toLowerCase() === cleanName);
+            if (matchedProd) {
+                return { price: Number(matchedProd.price), size: matchedProd.size };
+            }
+            if (fallbackQtyStr && !isNaN(fallbackAmount) && fallbackAmount > 0) {
+                return { price: Number(fallbackAmount), size: fallbackQtyStr };
+            }
+            return null;
+        }
+
+        function autoSaveEditedBill(recalcPrices = false) {
+            const idx = parseInt(document.getElementById('editBillIndex').value, 10);
+            const o = orderLogs[idx];
+            if (!o) return;
+
+            const invoiceNo = document.getElementById('editBillInvoiceNo').value.trim() || 'OMKSM-0001';
+            const name = document.getElementById('editBillName').value;
+            const phone = document.getElementById('editBillPhone').value.replace(/\D/g, '');
+            const address = document.getElementById('editBillAddress').value;
+            const itemsEl = document.getElementById('editBillItems');
+            const rawLines = itemsEl.value.split('\n');
+            let calculatedTotal = 0;
+            let hasRecalculated = false;
+
+            const updatedLines = rawLines.map(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return line;
+
+                const match = trimmed.match(/^(.*?)\s*[—–-]\s*([^=]+?)\s*=\s*(?:₹|Rs\.?)?\s*(\d+(?:\.\d+)?)\s*$/i);
+                if (!match) return line;
+
+                const itemName = match[1].trim();
+                const qtyStr = match[2].trim();
+                const currentAmt = parseFloat(match[3]);
+
+                if (recalcPrices) {
+                    const base = getBaseUnitInfo(itemName, qtyStr, currentAmt);
+                    if (base) {
+                        const factor = parseWeightToFactor(qtyStr, base.size);
+                        if (factor !== null && factor > 0) {
+                            const newAmt = Math.round(base.price * factor);
+                            calculatedTotal += newAmt;
+                            hasRecalculated = true;
+                            return `${itemName} — ${qtyStr} = ₹${newAmt}`;
+                        }
+                    }
+                }
+
+                calculatedTotal += isNaN(currentAmt) ? 0 : currentAmt;
+                return line;
+            });
+
+            if (recalcPrices && hasRecalculated) {
+                const cursorPos = itemsEl.selectionStart;
+                itemsEl.value = updatedLines.join('\n');
+                try { itemsEl.setSelectionRange(cursorPos, cursorPos); } catch (e) {}
+                document.getElementById('editBillTotal').value = Math.round(calculatedTotal);
+            }
+
+            const total = Number(document.getElementById('editBillTotal').value || 0);
+            const itemsMultiline = itemsEl.value;
+
+            o.invoiceNo = invoiceNo;
+            o.name = name;
+            o.phone = phone;
+            o.address = address;
+            o.itemsMultiline = itemsMultiline;
+            o.items = `[${invoiceNo}] ` + itemsMultiline.split('\n').map(l => l.trim()).filter(Boolean).join(', ');
+            o.total = total;
+            o.mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.trim())}`;
+
+            localStorage.setItem('omksm_orders_v1', JSON.stringify(orderLogs));
+            renderAdminDashboard();
+        }
+
+        async function saveEditedBill(shouldDownloadPdf, btnEl) {
+            const idx = parseInt(document.getElementById('editBillIndex').value, 10);
+            const o = orderLogs[idx];
+            if (!o) return;
+
+            const name = document.getElementById('editBillName').value.trim();
+            if (!name) {
+                alert("Customer Name daalein.");
+                return;
+            }
+
+            autoSaveEditedBill(true);
+
+            if (!shouldDownloadPdf) {
+                closeEditBillModal();
+                showToast("Bill updated!");
+                return;
+            }
+
+            await downloadBillPdf(idx, btnEl);
+            closeEditBillModal();
         }
 
         function downloadExcelReport() {
@@ -1126,7 +1349,6 @@
             renderAdminTable();
             renderAdminDashboard();
 
-            // Refresh ke baad bhi Admin Panel open rakhne ke liye
             if (sessionStorage.getItem('omksm_is_admin') === 'true' || window.location.hash === '#admin') {
                 applyAdminViewState(true);
             }
@@ -1540,7 +1762,7 @@
 
             document.getElementById('customerDetailsSection').classList.add('hidden');
             document.getElementById('confirmedDetailsText').innerText =
-                `Thank you, ${custName}! Aapka COD order (${invoiceNo}) confirm ho gaya hai. Payment confirmation ke baad aapko WhatsApp par PDF bill bhej diya jayega.`;
+                `Thank you, ${custName}! Aapka COD order (${invoiceNo}) confirm ho gaya hai.`;
             document.getElementById('orderConfirmedSection').classList.remove('hidden');
 
             cart = [];
